@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>china-license-plate — 中国机动车号牌 SVG 渲染库</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <div class="hero-main">
+          <h1>china-license-plate</h1>
+          <p class="subtitle">
+            零运行时依赖的原生中国机动车号牌 SVG 渲染库，依据 GA 36—2018 及其第 1、2 号修改单实现，内联样式开箱即用。
+          </p>
+        </div>
+        <div class="hero-actions">
+          <div class="install-box">
+            <code id="install-cmd">npm i china-license-plate</code>
+            <button id="copy-install" type="button">复制</button>
+          </div>
+          <div class="links">
+            <a href="https://github.com/liuyuan22/china-license-plate" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://www.npmjs.com/package/china-license-plate" target="_blank" rel="noreferrer">npm</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="panel playground">
+        <div class="panel-header">
+          <h2>实时预览</h2>
+          <button id="copy-code" type="button">复制示例代码</button>
+        </div>
+        <div class="playground-grid">
+          <div class="playground-form">
+            <label>
+              <span>号码 (plateNo)</span>
+              <input id="pg-plate-no" type="text" value="京AD12345" placeholder="输入车牌号" />
+            </label>
+            <label>
+              <span>类型 (type)</span>
+              <select id="pg-type"></select>
+            </label>
+            <label>
+              <span>前后牌 (side)</span>
+              <select id="pg-side">
+                <option value="front">front（前牌）</option>
+                <option value="rear">rear（后牌）</option>
+              </select>
+            </label>
+            <label>
+              <span>有效期 (validUntil)</span>
+              <input id="pg-valid" type="text" value="2026-12-31" placeholder="2026-12-31" />
+            </label>
+            <label>
+              <span>区域 (regionText)</span>
+              <input id="pg-region" type="text" value="北京市" placeholder="仅试验/特型临牌与区域内入境" />
+            </label>
+            <label>
+              <span>自 (fromText)</span>
+              <input id="pg-from" type="text" value="凭祥" placeholder="跨区域临时入境" />
+            </label>
+            <label>
+              <span>途经 (viaText)</span>
+              <input id="pg-via" type="text" value="南宁" placeholder="跨区域临时入境" />
+            </label>
+            <label>
+              <span>至 (toText)</span>
+              <input id="pg-to" type="text" value="广州" placeholder="跨区域临时入境" />
+            </label>
+          </div>
+          <div class="playground-preview">
+            <div class="stage playground-stage" id="pg-stage"></div>
+            <pre class="code-block"><code id="pg-code"></code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel width-bar">
+        <label class="slider-label" for="plate-width">
+          <span>统一宽度</span>
+          <strong id="plate-width-value">200px</strong>
+        </label>
+        <input id="plate-width" type="range" min="60" max="600" step="1" value="200" />
+      </section>
+
+      <div id="gallery"></div>
+
+      <footer class="footer">
+        仅用于界面展示与示意；字符采用系统窄体无衬线字体回退，金属号牌底色为视觉近似值。
+      </footer>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "name": "china-license-plate",
+  "version": "0.1.0",
+  "description": "Zero-dependency China motor vehicle license plate SVG renderer following GA 36-2018 (incl. Amendments 1 & 2).",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "dev": "vite --config demo/vite.config.ts",
+    "demo:build": "vite build --config demo/vite.config.ts",
+    "demo:preview": "vite preview --config demo/vite.config.ts",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm run build"
+  },
+  "keywords": [
+    "china",
+    "license-plate",
+    "plate",
+    "svg",
+    "ga36",
+    "ga36-2018",
+    "vehicle",
+    "car",
+    "车牌",
+    "机动车号牌"
+  ],
+  "author": "liuyuan22",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/liuyuan22/china-license-plate.git"
+  },
+  "homepage": "https://liuyuan22.github.io/china-license-plate/",
+  "bugs": {
+    "url": "https://github.com/liuyuan22/china-license-plate/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

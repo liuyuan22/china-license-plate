@@ -98,7 +98,40 @@ renderLicensePlate({
 });
 ```
 
-## Options
+### 5. 自适应容器
+
+不传 `size` 时，车牌会按标准比例等比填充父容器：
+
+```html
+<div id="box" style="width: 240px; height: 100px;"></div>
+<script type="module">
+  import { mountLicensePlate } from 'china-license-plate';
+  mountLicensePlate(document.getElementById('box'), {
+    plateNo: '京AD12345',
+    type: 'smallNewEnergy'
+  });
+</script>
+```
+
+## API
+
+### `mountLicensePlate(container, options)`
+
+将车牌挂载到指定的 `HTMLElement` 中，返回控制句柄：
+
+- `element`: 挂载的车牌根节点 `HTMLDivElement`
+- `update(nextOptions)`: 原地更新车牌内容与样式
+- `destroy()`: 从 DOM 中移除车牌节点
+
+### `renderLicensePlate(options)`
+
+返回包含外层 `<div>` 容器与完整内联样式的 HTML 字符串。
+
+### `renderLicensePlateSvg(options)`
+
+仅返回 `<svg>...</svg>` 字符串（含 `display:block;width:100%;height:100%` 内联样式）。
+
+### `ChinaLicensePlateOptions`
 
 | 参数 | 类型 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- |
@@ -114,18 +147,18 @@ renderLicensePlate({
 | `toText` | `string` | - | 终点地名（仅跨区域临时入境生效） |
 | `idPrefix` | `string` | 自动生成 | 可选的 SVG `<defs>` ID 前缀 |
 
-## 发版流程
+## 支持的号牌类型
 
-主分支（`main`）推送仅执行 CI 检查与 GitHub Pages 展示页部署，**不会**自动发布 npm。
+- **汽车金属与新能源**：`smallCar`、`largeCar`（前单后双）、`trailer`、`smallNewEnergy`、`largeNewEnergy`（区分前后孔位）、`coachCar`、`policeCar`（前圆点后横杠）、`embassyCar`、`consulateCar`、`hkMacauCar`
+- **摩托车 / 低速车 / 拖拉机**：`motorcycle`、`lightMotorcycle`、`embassyMotorcycle`、`consulateMotorcycle`、`coachMotorcycle`、`policeMotorcycle`、`lowSpeed`、`tractor`、`coachTractor`、`tempTractor`
+- **纸质临时与临时入境**：`tempOrdinaryPassenger`、`tempOrdinaryOther`、`tempTestPassenger`、`tempTestOther`、`tempOversized`、`tempEntryLocalCar`、`tempEntryCrossCar`、`tempEntryLocalMotorcycle`、`tempEntryCrossMotorcycle`
+- **兜底**：`unknown`
 
-需要发版时执行：
+> 完整交互示例请查看[在线演示页](https://liuyuan22.github.io/china-license-plate/)。
 
-```bash
-npm version patch   # 或 minor / major（自动更新 package.json、提交并创建 vX.Y.Z tag）
-git push origin main --follow-tags
-```
+## 开发与贡献
 
-推送 `v*` tag 后，GitHub Actions 会自动校验版本一致性、构建、发布到 npm 并创建 GitHub Release。
+本地调试、构建、CI/CD 与发版说明请查阅 [CONTRIBUTING.md](./CONTRIBUTING.md)。
 
 ## 声明
 

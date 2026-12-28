@@ -23,44 +23,158 @@ interface Sample {
   toText?: string;
 }
 
-const ALL_TYPES: Array<{ value: ChinaLicensePlateType; label: string }> = [
-  { value: 'smallCar', label: '小型汽车号牌 (smallCar)' },
-  { value: 'largeCar', label: '大型汽车号牌 (largeCar)' },
-  { value: 'trailer', label: '挂车号牌 (trailer)' },
-  { value: 'smallNewEnergy', label: '小型新能源汽车号牌 (smallNewEnergy)' },
-  { value: 'largeNewEnergy', label: '大型新能源汽车号牌 (largeNewEnergy)' },
-  { value: 'coachCar', label: '教练汽车号牌 (coachCar)' },
-  { value: 'policeCar', label: '警用汽车号牌 (policeCar)' },
-  { value: 'embassyCar', label: '使馆汽车号牌 (embassyCar)' },
-  { value: 'consulateCar', label: '领馆汽车号牌 (consulateCar)' },
-  { value: 'hkMacauCar', label: '港澳入出境车号牌 (hkMacauCar)' },
-  { value: 'motorcycle', label: '普通摩托车号牌 (motorcycle)' },
-  { value: 'lightMotorcycle', label: '轻便摩托车号牌 (lightMotorcycle)' },
-  { value: 'embassyMotorcycle', label: '使馆摩托车号牌 (embassyMotorcycle)' },
-  { value: 'consulateMotorcycle', label: '领馆摩托车号牌 (consulateMotorcycle)' },
-  { value: 'coachMotorcycle', label: '教练摩托车号牌 (coachMotorcycle)' },
-  { value: 'policeMotorcycle', label: '警用摩托车号牌 (policeMotorcycle)' },
-  { value: 'lowSpeed', label: '低速车号牌 (lowSpeed)' },
-  { value: 'tractor', label: '拖拉机号牌 (tractor)' },
-  { value: 'coachTractor', label: '教练拖拉机号牌 (coachTractor)' },
-  { value: 'tempTractor', label: '临时行驶拖拉机号牌 (tempTractor)' },
-  { value: 'tempOrdinaryPassenger', label: '普通机动车临时行驶车号牌 - 载客 (tempOrdinaryPassenger)' },
-  { value: 'tempOrdinaryOther', label: '普通机动车临时行驶车号牌 - 非载客 (tempOrdinaryOther)' },
-  { value: 'tempTestPassenger', label: '试验用机动车临时行驶车号牌 - 载客 (tempTestPassenger)' },
-  { value: 'tempTestOther', label: '试验用机动车临时行驶车号牌 - 非载客 (tempTestOther)' },
-  { value: 'tempOversized', label: '特型机动车临时行驶车号牌 (tempOversized)' },
-  { value: 'tempEntryLocalCar', label: '临时入境汽车号牌 - 区域内 (tempEntryLocalCar)' },
-  { value: 'tempEntryCrossCar', label: '临时入境汽车号牌 - 跨区域 (tempEntryCrossCar)' },
-  { value: 'tempEntryLocalMotorcycle', label: '临时入境摩托车号牌 - 区域内 (tempEntryLocalMotorcycle)' },
-  { value: 'tempEntryCrossMotorcycle', label: '临时入境摩托车号牌 - 跨区域 (tempEntryCrossMotorcycle)' },
-  { value: 'unknown', label: '未知号牌 (unknown)' }
+type CodeMode = 'mount' | 'html' | 'svg';
+
+const ALL_TYPES: Array<{ value: ChinaLicensePlateType; name: string }> = [
+  { value: 'smallCar', name: '小型汽车号牌' },
+  { value: 'largeCar', name: '大型汽车号牌' },
+  { value: 'trailer', name: '挂车号牌' },
+  { value: 'smallNewEnergy', name: '小型新能源汽车号牌' },
+  { value: 'largeNewEnergy', name: '大型新能源汽车号牌' },
+  { value: 'coachCar', name: '教练汽车号牌' },
+  { value: 'policeCar', name: '警用汽车号牌' },
+  { value: 'embassyCar', name: '使馆汽车号牌' },
+  { value: 'consulateCar', name: '领馆汽车号牌' },
+  { value: 'hkMacauCar', name: '港澳入出境车号牌' },
+  { value: 'motorcycle', name: '普通摩托车号牌' },
+  { value: 'lightMotorcycle', name: '轻便摩托车号牌' },
+  { value: 'embassyMotorcycle', name: '使馆摩托车号牌' },
+  { value: 'consulateMotorcycle', name: '领馆摩托车号牌' },
+  { value: 'coachMotorcycle', name: '教练摩托车号牌' },
+  { value: 'policeMotorcycle', name: '警用摩托车号牌' },
+  { value: 'lowSpeed', name: '低速车号牌' },
+  { value: 'tractor', name: '拖拉机号牌' },
+  { value: 'coachTractor', name: '教练拖拉机号牌' },
+  { value: 'tempTractor', name: '临时行驶拖拉机号牌' },
+  { value: 'tempOrdinaryPassenger', name: '普通机动车临时行驶车号牌（载客）' },
+  { value: 'tempOrdinaryOther', name: '普通机动车临时行驶车号牌（非载客）' },
+  { value: 'tempTestPassenger', name: '试验用机动车临时行驶车号牌（载客）' },
+  { value: 'tempTestOther', name: '试验用机动车临时行驶车号牌（非载客）' },
+  { value: 'tempOversized', name: '特型机动车临时行驶车号牌' },
+  { value: 'tempEntryLocalCar', name: '临时入境汽车号牌（区域内）' },
+  { value: 'tempEntryCrossCar', name: '临时入境汽车号牌（跨区域）' },
+  { value: 'tempEntryLocalMotorcycle', name: '临时入境摩托车号牌（区域内）' },
+  { value: 'tempEntryCrossMotorcycle', name: '临时入境摩托车号牌（跨区域）' },
+  { value: 'unknown', name: '未知号牌' }
 ];
 
-const PLATE_GROUPS: Array<{ key: string; title: string; desc: string; items: Sample[] }> = [
+const HERO_SAMPLES: Sample[] = [
+  { key: 'h-small', plateNo: '京AF0236', type: 'smallCar', name: '小型汽车号牌', subLabel: 'type="smallCar"' },
+  {
+    key: 'h-nev',
+    plateNo: '京AD12345',
+    type: 'smallNewEnergy',
+    name: '小型新能源汽车号牌',
+    subLabel: 'type="smallNewEnergy"'
+  },
+  {
+    key: 'h-police',
+    plateNo: '京A0006警',
+    type: 'policeCar',
+    side: 'rear',
+    name: '警用汽车号牌（后）',
+    subLabel: 'type="policeCar" side="rear"'
+  },
+  {
+    key: 'h-large-nev',
+    plateNo: '京A12345D',
+    type: 'largeNewEnergy',
+    side: 'rear',
+    name: '大型新能源汽车号牌（后）',
+    subLabel: 'type="largeNewEnergy" side="rear"'
+  },
+  {
+    key: 'h-temp',
+    plateNo: '京A00001',
+    type: 'tempOrdinaryPassenger',
+    validUntil: '2026-12-31',
+    name: '普通机动车临时行驶车号牌',
+    subLabel: 'type="tempOrdinaryPassenger"'
+  }
+];
+
+const PRESETS: Array<{ label: string; sample: Sample }> = [
+  {
+    label: '小型新能源',
+    sample: {
+      key: 'p-nev',
+      plateNo: '京AD12345',
+      type: 'smallNewEnergy',
+      name: '小型新能源汽车号牌',
+      subLabel: 'type="smallNewEnergy"'
+    }
+  },
+  {
+    label: '小型汽车',
+    sample: { key: 'p-small', plateNo: '京AF0236', type: 'smallCar', name: '小型汽车号牌', subLabel: 'type="smallCar"' }
+  },
+  {
+    label: '大型后牌',
+    sample: {
+      key: 'p-large-r',
+      plateNo: '京AF0236',
+      type: 'largeCar',
+      side: 'rear',
+      name: '大型汽车号牌（后）',
+      subLabel: 'type="largeCar" side="rear"'
+    }
+  },
+  {
+    label: '警用后牌',
+    sample: {
+      key: 'p-police',
+      plateNo: '京A0006警',
+      type: 'policeCar',
+      side: 'rear',
+      name: '警用汽车号牌（后）',
+      subLabel: 'type="policeCar" side="rear"'
+    }
+  },
+  {
+    label: '普通临牌',
+    sample: {
+      key: 'p-temp',
+      plateNo: '京A00001',
+      type: 'tempOrdinaryPassenger',
+      validUntil: '2026-12-31',
+      name: '普通机动车临时行驶车号牌',
+      subLabel: 'type="tempOrdinaryPassenger"'
+    }
+  },
+  {
+    label: '试验临牌',
+    sample: {
+      key: 'p-test',
+      plateNo: '京A0000试',
+      type: 'tempTestPassenger',
+      validUntil: '2026-12-31',
+      regionText: '北京市',
+      name: '试验用机动车临时行驶车号牌',
+      subLabel: 'type="tempTestPassenger"'
+    }
+  },
+  {
+    label: '跨区域入境',
+    sample: {
+      key: 'p-entry',
+      plateNo: '京A00001',
+      type: 'tempEntryCrossCar',
+      validUntil: '2026-12-31',
+      fromText: '凭祥',
+      viaText: '南宁',
+      toText: '广州',
+      name: '临时入境汽车号牌（跨区域）',
+      subLabel: 'type="tempEntryCrossCar"'
+    }
+  }
+];
+
+const GALLERY_GROUPS: Array<{ key: string; tab: string; title: string; desc: string; items: Sample[] }> = [
   {
     key: 'car',
+    tab: '汽车与新能源',
     title: '汽车金属号牌与新能源汽车号牌',
-    desc: '按 GA 36—2018 表 1 及第 2 号修改单（含纯电 P / 非纯电 L 与雄安新区 X 示例）',
+    desc: '依据 GA 36—2018 表 1 及第 2 号修改单（含纯电 P / 非纯电 L 与雄安新区 X 示例）',
     items: [
       { key: 'smallCar', plateNo: '京AF0236', type: 'smallCar', name: '小型汽车号牌', subLabel: 'type="smallCar"' },
       {
@@ -129,7 +243,7 @@ const PLATE_GROUPS: Array<{ key: string; title: string; desc: string; items: Sam
         key: 'smallNev-p',
         plateNo: '京AP12345',
         type: 'smallNewEnergy',
-        name: '小型新能源汽车号牌（纯电新号段 P）',
+        name: '小型新能源汽车号牌（纯电 P）',
         subLabel: 'type="smallNewEnergy"'
       },
       {
@@ -166,6 +280,7 @@ const PLATE_GROUPS: Array<{ key: string; title: string; desc: string; items: Sam
   },
   {
     key: 'moto',
+    tab: '摩托 · 低速 · 拖拉机',
     title: '摩托车、低速车与拖拉机号牌',
     desc: '拖拉机号牌参照 NY 345.1',
     items: [
@@ -231,6 +346,7 @@ const PLATE_GROUPS: Array<{ key: string; title: string; desc: string; items: Sam
   },
   {
     key: 'paper',
+    tab: '临时与临时入境',
     title: '纸质临时行驶车号牌与临时入境号牌',
     desc: '依据第 1 号修改单，仅展示填入内容后的完整样式',
     items: [
@@ -301,106 +417,102 @@ const PLATE_GROUPS: Array<{ key: string; title: string; desc: string; items: Sam
         subLabel: 'type="tempEntryCrossMotorcycle"'
       }
     ]
+  }
+];
+
+const COLOR_SAMPLES: Sample[] = [
+  {
+    key: 'c-blue',
+    plateNo: '京AF0236',
+    color: 'blue',
+    swatch: '#16429e',
+    name: '蓝色 · 小型汽车号牌',
+    subLabel: 'color="blue" → smallCar'
   },
   {
-    key: 'color',
-    title: '按颜色推导（仅传 color）',
-    desc: '覆盖 ChinaLicensePlateColor 全部 8 个枚举值，黑色会结合号码自动推断具体类型',
-    items: [
-      {
-        key: 'c-blue',
-        plateNo: '京AF0236',
-        color: 'blue',
-        swatch: '#16429e',
-        name: '蓝色 · 小型汽车号牌',
-        subLabel: 'color="blue" → smallCar'
-      },
-      {
-        key: 'c-yellow',
-        plateNo: '京AF0236',
-        color: 'yellow',
-        swatch: '#f7c600',
-        name: '黄色 · 大型汽车号牌',
-        subLabel: 'color="yellow" → largeCar'
-      },
-      {
-        key: 'c-white',
-        plateNo: '京A0006警',
-        color: 'white',
-        swatch: '#fafafa',
-        name: '白色 · 警用汽车号牌',
-        subLabel: 'color="white" → policeCar'
-      },
-      {
-        key: 'c-green',
-        plateNo: '京0423456',
-        color: 'green',
-        swatch: '#0f7d46',
-        name: '绿色 · 拖拉机号牌',
-        subLabel: 'color="green" → tractor'
-      },
-      {
-        key: 'c-yellow-green',
-        plateNo: '京A12345D',
-        color: 'yellowGreen',
-        swatch: 'linear-gradient(90deg, #eca748 35%, #7bc685 35%)',
-        name: '黄绿 · 大型新能源汽车号牌',
-        subLabel: 'color="yellowGreen" → largeNewEnergy'
-      },
-      {
-        key: 'c-gradient-green',
-        plateNo: '京AD12345',
-        color: 'gradientGreen',
-        swatch: 'linear-gradient(180deg, #ffffff 0%, #7ec686 100%)',
-        name: '渐变绿 · 小型新能源汽车号牌',
-        subLabel: 'color="gradientGreen" → smallNewEnergy'
-      },
-      {
-        key: 'c-bk-e',
-        plateNo: '224578使',
-        color: 'black',
-        swatch: '#141414',
-        name: '黑色 · 使馆汽车号牌',
-        subLabel: 'color="black" → embassyCar'
-      },
-      {
-        key: 'c-bk-c',
-        plateNo: '沪22478领',
-        color: 'black',
-        swatch: '#141414',
-        name: '黑色 · 领馆汽车号牌',
-        subLabel: 'color="black" → consulateCar'
-      },
-      {
-        key: 'c-bk-m',
-        plateNo: '沪领22478',
-        color: 'black',
-        swatch: '#141414',
-        name: '黑色 · 领馆摩托车号牌',
-        subLabel: 'color="black" → consulateMotorcycle'
-      },
-      {
-        key: 'c-bk-h',
-        plateNo: '粤ZF023港',
-        color: 'black',
-        swatch: '#141414',
-        name: '黑色 · 港澳入出境车号牌',
-        subLabel: 'color="black" → hkMacauCar'
-      },
-      {
-        key: 'c-uk',
-        plateNo: '京AF0236',
-        color: 'unknown',
-        swatch: '#cbd5e1',
-        name: '未知颜色 · 未知号牌',
-        subLabel: 'color="unknown" → unknown'
-      }
-    ]
+    key: 'c-yellow',
+    plateNo: '京AF0236',
+    color: 'yellow',
+    swatch: '#f7c600',
+    name: '黄色 · 大型汽车号牌',
+    subLabel: 'color="yellow" → largeCar'
+  },
+  {
+    key: 'c-white',
+    plateNo: '京A0006警',
+    color: 'white',
+    swatch: '#fafafa',
+    name: '白色 · 警用汽车号牌',
+    subLabel: 'color="white" → policeCar'
+  },
+  {
+    key: 'c-green',
+    plateNo: '京0423456',
+    color: 'green',
+    swatch: '#0f7d46',
+    name: '绿色 · 拖拉机号牌',
+    subLabel: 'color="green" → tractor'
+  },
+  {
+    key: 'c-yellow-green',
+    plateNo: '京A12345D',
+    color: 'yellowGreen',
+    swatch: 'linear-gradient(90deg, #eca748 35%, #7bc685 35%)',
+    name: '黄绿 · 大型新能源汽车号牌',
+    subLabel: 'color="yellowGreen" → largeNewEnergy'
+  },
+  {
+    key: 'c-gradient-green',
+    plateNo: '京AD12345',
+    color: 'gradientGreen',
+    swatch: 'linear-gradient(180deg, #ffffff 0%, #7ec686 100%)',
+    name: '渐变绿 · 小型新能源汽车号牌',
+    subLabel: 'color="gradientGreen" → smallNewEnergy'
+  },
+  {
+    key: 'c-bk-e',
+    plateNo: '224578使',
+    color: 'black',
+    swatch: '#141414',
+    name: '黑色 · 使馆汽车号牌',
+    subLabel: 'color="black" → embassyCar'
+  },
+  {
+    key: 'c-bk-c',
+    plateNo: '沪22478领',
+    color: 'black',
+    swatch: '#141414',
+    name: '黑色 · 领馆汽车号牌',
+    subLabel: 'color="black" → consulateCar'
+  },
+  {
+    key: 'c-bk-m',
+    plateNo: '沪领22478',
+    color: 'black',
+    swatch: '#141414',
+    name: '黑色 · 领馆摩托车号牌',
+    subLabel: 'color="black" → consulateMotorcycle'
+  },
+  {
+    key: 'c-bk-h',
+    plateNo: '粤ZF023港',
+    color: 'black',
+    swatch: '#141414',
+    name: '黑色 · 港澳入出境车号牌',
+    subLabel: 'color="black" → hkMacauCar'
+  },
+  {
+    key: 'c-uk',
+    plateNo: '京AF0236',
+    color: 'unknown',
+    swatch: '#cbd5e1',
+    name: '未知颜色 · 未知号牌',
+    subLabel: 'color="unknown" → unknown'
   }
 ];
 
 const PM_COMMANDS: Record<string, string> = {
-  npm: 'npm install china-license-plate',
+  npm: 'npm i china-license-plate',
   pnpm: 'pnpm add china-license-plate',
   yarn: 'yarn add china-license-plate'
 };
@@ -418,7 +530,7 @@ const copyText = async (text: string, button: HTMLButtonElement): Promise<void> 
   }, 1200);
 };
 
-// 包管理器切换 & 复制安装命令
+// Install switcher
 const installCmdEl = document.getElementById('install-cmd') as HTMLElement;
 const copyInstallBtn = document.getElementById('copy-install') as HTMLButtonElement;
 const pmTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.pm-tab'));
@@ -432,148 +544,55 @@ for (const tab of pmTabs) {
     installCmdEl.textContent = PM_COMMANDS[pm] || PM_COMMANDS.npm;
   });
 }
-
 copyInstallBtn.addEventListener('click', () => {
   void copyText(installCmdEl.textContent || '', copyInstallBtn);
 });
 
-// 宽度滑块 & 画廊
-const widthSlider = document.getElementById('plate-width') as HTMLInputElement;
-const widthValue = document.getElementById('plate-width-value') as HTMLElement;
-const galleryRoot = document.getElementById('gallery') as HTMLElement;
-const plateCountEl = document.getElementById('plate-count') as HTMLElement;
-
-let currentWidth = Number(widthSlider.value);
-const galleryMounts: Array<{ sample: Sample; handle: MountedLicensePlate }> = [];
-
-const renderGallery = (): void => {
-  let total = 0;
-  galleryRoot.style.setProperty('--card-min-width', `${Math.max(120, currentWidth + 56)}px`);
-
-  for (const group of PLATE_GROUPS) {
-    total += group.items.length;
-
-    const section = document.createElement('section');
-    section.className = 'section';
-
-    const header = document.createElement('div');
-    header.className = 'section-header';
-
-    const titleWrap = document.createElement('div');
-    titleWrap.className = 'section-title-wrap';
-
-    const title = document.createElement('h2');
-    title.textContent = group.title;
-    titleWrap.appendChild(title);
-
-    const desc = document.createElement('span');
-    desc.className = 'section-desc';
-    desc.textContent = group.desc;
-    titleWrap.appendChild(desc);
-
-    const count = document.createElement('span');
-    count.className = 'section-count';
-    count.textContent = `${group.items.length} 项`;
-
-    header.appendChild(titleWrap);
-    header.appendChild(count);
-    section.appendChild(header);
-
-    const grid = document.createElement('div');
-    grid.className = 'grid';
-
-    for (const sample of group.items) {
-      const card = document.createElement('div');
-      card.className = 'card';
-
-      const stage = document.createElement('div');
-      stage.className = 'stage';
-      const handle = mountLicensePlate(stage, {
-        plateNo: sample.plateNo,
-        type: sample.type,
-        color: sample.color,
-        side: sample.side,
-        size: currentWidth,
-        validUntil: sample.validUntil,
-        regionText: sample.regionText,
-        fromText: sample.fromText,
-        viaText: sample.viaText,
-        toText: sample.toText
-      });
-      galleryMounts.push({ sample, handle });
-
-      const meta = document.createElement('div');
-      meta.className = 'card-meta';
-
-      const nameRow = document.createElement('div');
-      nameRow.className = 'card-name-row';
-
-      if (sample.swatch) {
-        const swatch = document.createElement('span');
-        swatch.className = 'swatch';
-        swatch.style.background = sample.swatch;
-        nameRow.appendChild(swatch);
-      }
-
-      const name = document.createElement('div');
-      name.className = 'card-name';
-      name.textContent = sample.name;
-      name.title = sample.name;
-      nameRow.appendChild(name);
-
-      const sub = document.createElement('div');
-      sub.className = 'card-sub';
-      sub.textContent = sample.subLabel;
-      sub.title = sample.subLabel;
-
-      meta.appendChild(nameRow);
-      meta.appendChild(sub);
-      card.appendChild(stage);
-      card.appendChild(meta);
-      grid.appendChild(card);
-    }
-
-    section.appendChild(grid);
-    galleryRoot.appendChild(section);
-  }
-
-  plateCountEl.textContent = `共 ${total} 个示例`;
-};
-
-renderGallery();
-
-// Playground
+// Playground elements
 const pgPlateNo = document.getElementById('pg-plate-no') as HTMLInputElement;
 const pgType = document.getElementById('pg-type') as HTMLSelectElement;
 const pgSide = document.getElementById('pg-side') as HTMLSelectElement;
+const pgSize = document.getElementById('pg-size') as HTMLInputElement;
 const pgValid = document.getElementById('pg-valid') as HTMLInputElement;
 const pgRegion = document.getElementById('pg-region') as HTMLInputElement;
 const pgFrom = document.getElementById('pg-from') as HTMLInputElement;
 const pgVia = document.getElementById('pg-via') as HTMLInputElement;
 const pgTo = document.getElementById('pg-to') as HTMLInputElement;
+const fieldValid = document.getElementById('field-valid') as HTMLElement;
+const fieldRegion = document.getElementById('field-region') as HTMLElement;
+const fieldFrom = document.getElementById('field-from') as HTMLElement;
+const fieldVia = document.getElementById('field-via') as HTMLElement;
+const fieldTo = document.getElementById('field-to') as HTMLElement;
 const pgStage = document.getElementById('pg-stage') as HTMLElement;
+const pgStageMeta = document.getElementById('pg-stage-meta') as HTMLElement;
 const pgCode = document.getElementById('pg-code') as HTMLElement;
 const copyCodeBtn = document.getElementById('copy-code') as HTMLButtonElement;
+const codeTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.code-tab'));
 
 for (const item of ALL_TYPES) {
   const option = document.createElement('option');
   option.value = item.value;
-  option.textContent = item.label;
+  option.textContent = `${item.name} (${item.value})`;
   if (item.value === 'smallNewEnergy') {
     option.selected = true;
   }
   pgType.appendChild(option);
 }
 
+let currentCodeMode: CodeMode = 'mount';
+
 const buildPlaygroundOptions = (): ChinaLicensePlateOptions => {
   const type = pgType.value as ChinaLicensePlateType;
   const side = pgSide.value as ChinaLicensePlateSide;
+  const parsedSize = Number(pgSize.value);
   const opts: ChinaLicensePlateOptions = {
     plateNo: pgPlateNo.value,
     type,
-    side,
-    size: currentWidth
+    side
   };
+  if (Number.isFinite(parsedSize) && parsedSize >= 60) {
+    opts.size = Math.min(600, parsedSize);
+  }
   const showValid = type.startsWith('temp') && type !== 'tempTractor';
   const showRegion =
     type === 'tempTestPassenger' ||
@@ -582,6 +601,12 @@ const buildPlaygroundOptions = (): ChinaLicensePlateOptions => {
     type === 'tempEntryLocalCar' ||
     type === 'tempEntryLocalMotorcycle';
   const showCross = type === 'tempEntryCrossCar' || type === 'tempEntryCrossMotorcycle';
+
+  fieldValid.classList.toggle('is-hidden', !showValid);
+  fieldRegion.classList.toggle('is-hidden', !showRegion);
+  fieldFrom.classList.toggle('is-hidden', !showCross);
+  fieldVia.classList.toggle('is-hidden', !showCross);
+  fieldTo.classList.toggle('is-hidden', !showCross);
 
   if (showValid && pgValid.value.trim()) {
     opts.validUntil = pgValid.value.trim();
@@ -604,37 +629,298 @@ const buildPlaygroundOptions = (): ChinaLicensePlateOptions => {
 };
 
 const formatCodeSnippet = (opts: ChinaLicensePlateOptions): string => {
+  const json = JSON.stringify(opts, null, 2);
+  if (currentCodeMode === 'html') {
+    return ["import { renderLicensePlate } from 'china-license-plate';", '', `const html = renderLicensePlate(${json});`].join(
+      '\n'
+    );
+  }
+  if (currentCodeMode === 'svg') {
+    return [
+      "import { renderLicensePlateSvg } from 'china-license-plate';",
+      '',
+      `const svg = renderLicensePlateSvg(${json});`
+    ].join('\n');
+  }
   return [
     "import { mountLicensePlate } from 'china-license-plate';",
     '',
-    `mountLicensePlate(document.getElementById('app')!, ${JSON.stringify(opts, null, 2)});`
+    `mountLicensePlate(document.getElementById('app')!, ${json});`
   ].join('\n');
 };
 
 const pgHandle = mountLicensePlate(pgStage, buildPlaygroundOptions());
 
+const getTypeName = (type?: ChinaLicensePlateType): string => {
+  const found = ALL_TYPES.find((item) => {
+    return item.value === type;
+  });
+  return found ? found.name : '未知号牌';
+};
+
 const updatePlayground = (): void => {
   const opts = buildPlaygroundOptions();
   pgHandle.update(opts);
   pgCode.textContent = formatCodeSnippet(opts);
+  pgStageMeta.innerHTML = '';
+  const nameSpan = document.createElement('span');
+  nameSpan.textContent = getTypeName(opts.type);
+  const codeEl = document.createElement('code');
+  codeEl.textContent = `type="${opts.type}" · side="${opts.side}"`;
+  pgStageMeta.appendChild(nameSpan);
+  pgStageMeta.appendChild(codeEl);
 };
 
-updatePlayground();
+const presetButtons: HTMLButtonElement[] = [];
 
-for (const el of [pgPlateNo, pgType, pgSide, pgValid, pgRegion, pgFrom, pgVia, pgTo]) {
-  el.addEventListener('input', updatePlayground);
+const loadSampleIntoPlayground = (sample: Sample, scrollToPlayground = false): void => {
+  if (!sample.type) {
+    return;
+  }
+  pgPlateNo.value = sample.plateNo;
+  pgType.value = sample.type;
+  pgSide.value = sample.side || 'front';
+  if (sample.validUntil) {
+    pgValid.value = sample.validUntil;
+  }
+  if (sample.regionText) {
+    pgRegion.value = sample.regionText;
+  }
+  if (sample.fromText) {
+    pgFrom.value = sample.fromText;
+  }
+  if (sample.viaText) {
+    pgVia.value = sample.viaText;
+  }
+  if (sample.toText) {
+    pgTo.value = sample.toText;
+  }
+  for (const btn of presetButtons) {
+    btn.classList.toggle('is-active', btn.dataset.key === sample.key);
+  }
+  updatePlayground();
+  if (scrollToPlayground) {
+    document.getElementById('playground')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+};
+
+// Hero showcase
+const heroShowcase = document.getElementById('hero-showcase') as HTMLElement;
+for (const sample of HERO_SAMPLES) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'hero-plate-btn';
+  btn.title = `${sample.name}（点击载入预览）`;
+  mountLicensePlate(btn, {
+    plateNo: sample.plateNo,
+    type: sample.type,
+    side: sample.side,
+    size: sample.type === 'tempOrdinaryPassenger' ? 148 : 196,
+    validUntil: sample.validUntil
+  });
+  btn.addEventListener('click', () => {
+    loadSampleIntoPlayground(sample, true);
+  });
+  heroShowcase.appendChild(btn);
+}
+
+// Presets
+const presetRow = document.getElementById('preset-row') as HTMLElement;
+for (const preset of PRESETS) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'preset-btn';
+  btn.dataset.key = preset.sample.key;
+  btn.textContent = preset.label;
+  if (preset.sample.key === 'p-nev') {
+    btn.classList.add('is-active');
+  }
+  btn.addEventListener('click', () => {
+    loadSampleIntoPlayground(preset.sample);
+  });
+  presetButtons.push(btn);
+  presetRow.appendChild(btn);
+}
+
+for (const el of [pgPlateNo, pgType, pgSide, pgSize, pgValid, pgRegion, pgFrom, pgVia, pgTo]) {
+  el.addEventListener('input', () => {
+    for (const btn of presetButtons) {
+      btn.classList.remove('is-active');
+    }
+    updatePlayground();
+  });
   el.addEventListener('change', updatePlayground);
+}
+
+for (const tab of codeTabs) {
+  tab.addEventListener('click', () => {
+    currentCodeMode = (tab.dataset.mode as CodeMode) || 'mount';
+    for (const item of codeTabs) {
+      item.classList.toggle('is-active', item === tab);
+    }
+    updatePlayground();
+  });
 }
 
 copyCodeBtn.addEventListener('click', () => {
   void copyText(pgCode.textContent || '', copyCodeBtn);
 });
 
+const copyUsageBtn = document.getElementById('copy-usage') as HTMLButtonElement;
+const usageCode = document.getElementById('usage-code') as HTMLElement;
+copyUsageBtn.addEventListener('click', () => {
+  void copyText(usageCode.textContent || '', copyUsageBtn);
+});
+
+updatePlayground();
+
+// Gallery + Filter tabs
+const widthSlider = document.getElementById('plate-width') as HTMLInputElement;
+const widthValue = document.getElementById('plate-width-value') as HTMLElement;
+const filterBar = document.getElementById('filter-bar') as HTMLElement;
+const galleryRoot = document.getElementById('gallery-root') as HTMLElement;
+const colorGrid = document.getElementById('color-grid') as HTMLElement;
+
+let currentWidth = Number(widthSlider.value);
+let activeFilter = 'all';
+const allGalleryMounts: Array<{ sample: Sample; handle: MountedLicensePlate }> = [];
+const sectionEls = new Map<string, HTMLElement>();
+
+const createPlateTile = (sample: Sample): HTMLElement => {
+  const tile = document.createElement('div');
+  tile.className = 'plate-tile';
+  if (sample.type) {
+    tile.title = '点击载入到上方交互式预览';
+    tile.addEventListener('click', () => {
+      loadSampleIntoPlayground(sample, true);
+    });
+  }
+
+  const stage = document.createElement('div');
+  stage.className = 'stage';
+  const handle = mountLicensePlate(stage, {
+    plateNo: sample.plateNo,
+    type: sample.type,
+    color: sample.color,
+    side: sample.side,
+    size: currentWidth,
+    validUntil: sample.validUntil,
+    regionText: sample.regionText,
+    fromText: sample.fromText,
+    viaText: sample.viaText,
+    toText: sample.toText
+  });
+  allGalleryMounts.push({ sample, handle });
+
+  const meta = document.createElement('div');
+  meta.className = 'tile-meta';
+
+  const nameRow = document.createElement('div');
+  nameRow.className = 'tile-name-row';
+
+  if (sample.swatch) {
+    const swatch = document.createElement('span');
+    swatch.className = 'swatch';
+    swatch.style.background = sample.swatch;
+    nameRow.appendChild(swatch);
+  }
+
+  const name = document.createElement('div');
+  name.className = 'tile-name';
+  name.textContent = sample.name;
+  name.title = sample.name;
+  nameRow.appendChild(name);
+
+  const sub = document.createElement('div');
+  sub.className = 'tile-sub';
+  sub.textContent = sample.subLabel;
+  sub.title = sample.subLabel;
+
+  meta.appendChild(nameRow);
+  meta.appendChild(sub);
+  tile.appendChild(stage);
+  tile.appendChild(meta);
+  return tile;
+};
+
+const totalTypeCount = GALLERY_GROUPS.reduce((sum, group) => {
+  return sum + group.items.length;
+}, 0);
+
+const filters = [
+  { key: 'all', label: '全部', count: totalTypeCount },
+  ...GALLERY_GROUPS.map((group) => {
+    return { key: group.key, label: group.tab, count: group.items.length };
+  })
+];
+
+const filterButtons: HTMLButtonElement[] = [];
+const applyFilter = (key: string): void => {
+  activeFilter = key;
+  for (const btn of filterButtons) {
+    btn.classList.toggle('is-active', btn.dataset.key === activeFilter);
+  }
+  for (const [groupKey, el] of sectionEls.entries()) {
+    el.style.display = activeFilter === 'all' || activeFilter === groupKey ? '' : 'none';
+  }
+};
+
+for (const f of filters) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'filter-tab';
+  btn.dataset.key = f.key;
+  btn.innerHTML = `${f.label}<span class="filter-count">${f.count}</span>`;
+  btn.addEventListener('click', () => {
+    applyFilter(f.key);
+  });
+  filterButtons.push(btn);
+  filterBar.appendChild(btn);
+}
+
+galleryRoot.style.setProperty('--card-min-width', `${Math.max(132, currentWidth + 56)}px`);
+colorGrid.style.setProperty('--card-min-width', `${Math.max(132, currentWidth + 56)}px`);
+
+for (const group of GALLERY_GROUPS) {
+  const section = document.createElement('section');
+  section.className = 'gallery-section';
+
+  const head = document.createElement('div');
+  head.className = 'gallery-section-head';
+
+  const title = document.createElement('h3');
+  title.textContent = group.title;
+  const desc = document.createElement('span');
+  desc.textContent = group.desc;
+
+  head.appendChild(title);
+  head.appendChild(desc);
+
+  const grid = document.createElement('div');
+  grid.className = 'plate-grid';
+  for (const sample of group.items) {
+    grid.appendChild(createPlateTile(sample));
+  }
+
+  section.appendChild(head);
+  section.appendChild(grid);
+  galleryRoot.appendChild(section);
+  sectionEls.set(group.key, section);
+}
+
+for (const sample of COLOR_SAMPLES) {
+  colorGrid.appendChild(createPlateTile(sample));
+}
+
+applyFilter('all');
+
 widthSlider.addEventListener('input', () => {
   currentWidth = Number(widthSlider.value);
   widthValue.textContent = `${currentWidth}px`;
-  galleryRoot.style.setProperty('--card-min-width', `${Math.max(120, currentWidth + 56)}px`);
-  for (const entry of galleryMounts) {
+  const minW = `${Math.max(132, currentWidth + 56)}px`;
+  galleryRoot.style.setProperty('--card-min-width', minW);
+  colorGrid.style.setProperty('--card-min-width', minW);
+  for (const entry of allGalleryMounts) {
     entry.handle.update({
       plateNo: entry.sample.plateNo,
       type: entry.sample.type,
@@ -648,5 +934,4 @@ widthSlider.addEventListener('input', () => {
       toText: entry.sample.toText
     });
   }
-  updatePlayground();
 });

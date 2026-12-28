@@ -7,127 +7,294 @@
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <div class="bg-decoration" aria-hidden="true"></div>
-    <main class="page">
-      <header class="hero">
-        <div class="hero-main">
-          <div class="hero-badges">
-            <span class="badge badge-primary">GA 36—2018</span>
-            <span class="badge">含第 1、2 号修改单</span>
-            <span class="badge">零运行时依赖</span>
-            <span class="badge">内联样式</span>
-          </div>
-          <h1>china-license-plate</h1>
-          <p class="subtitle">
-            纯原生中国机动车号牌 SVG 渲染库，样式完全内联，安装后一行 <code>import</code> 即可在任意前端项目中开箱即用。
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">京A</span>
+          <span class="brand-name">china-license-plate</span>
+          <span class="brand-ver">v0.1.0</span>
+        </a>
+        <nav class="nav-links" aria-label="页面导航">
+          <a href="#playground">在线体验</a>
+          <a href="#gallery">号牌图鉴</a>
+          <a href="#colors">颜色推导</a>
+          <a href="#usage">快速上手</a>
+        </nav>
+        <div class="nav-actions">
+          <a
+            class="nav-icon-link"
+            href="https://www.npmjs.com/package/china-license-plate"
+            target="_blank"
+            rel="noreferrer"
+          >
+            npm
+          </a>
+          <a
+            class="btn btn-dark btn-sm"
+            href="https://github.com/liuyuan22/china-license-plate"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="container hero-inner">
+          <a class="hero-pill" href="#gallery">
+            <span class="pill-dot"></span>
+            <span>GA 36—2018</span>
+            <span class="pill-sep">·</span>
+            <span>已同步第 1、2 号修改单</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <h1 class="hero-title">
+            中国机动车号牌，<br />
+            <span class="hero-title-accent">一行代码精确渲染</span>
+          </h1>
+          <p class="hero-subtitle">
+            零运行时依赖的原生 SVG 渲染库。完整内联样式、无需引入 CSS，<br class="br-desktop" />
+            覆盖金属号牌、新能源、摩托车、低速车、拖拉机、纸质临时及临时入境号牌。
           </p>
-        </div>
-        <div class="hero-actions">
-          <div class="install-card">
-            <div class="pm-tabs" role="tablist" aria-label="包管理器">
-              <button class="pm-tab is-active" data-pm="npm" type="button">npm</button>
-              <button class="pm-tab" data-pm="pnpm" type="button">pnpm</button>
-              <button class="pm-tab" data-pm="yarn" type="button">yarn</button>
-            </div>
-            <div class="install-row">
-              <code id="install-cmd">npm install china-license-plate</code>
-              <button id="copy-install" class="btn btn-subtle" type="button">复制</button>
+          <div class="hero-cta">
+            <a class="btn btn-dark btn-lg" href="#playground">立即在线体验</a>
+            <div class="install-pill">
+              <div class="pm-mini" role="tablist" aria-label="包管理器">
+                <button class="pm-tab is-active" data-pm="npm" type="button">npm</button>
+                <button class="pm-tab" data-pm="pnpm" type="button">pnpm</button>
+                <button class="pm-tab" data-pm="yarn" type="button">yarn</button>
+              </div>
+              <code id="install-cmd">npm i china-license-plate</code>
+              <button id="copy-install" class="copy-btn" type="button" title="复制安装命令">复制</button>
             </div>
           </div>
-          <div class="hero-links">
-            <a
-              class="btn btn-dark"
-              href="https://github.com/liuyuan22/china-license-plate"
-              target="_blank"
-              rel="noreferrer"
-            >
-              GitHub 仓库
-            </a>
-            <a
-              class="btn btn-outline"
-              href="https://www.npmjs.com/package/china-license-plate"
-              target="_blank"
-              rel="noreferrer"
-            >
-              npm 主页
-            </a>
-          </div>
-        </div>
-      </header>
 
-      <section class="panel playground">
-        <div class="panel-header">
-          <div>
+          <div class="hero-showcase" id="hero-showcase" aria-label="代表号牌预览"></div>
+          <p class="hero-hint">点击上方任意车牌，载入下方交互式预览</p>
+        </div>
+      </section>
+
+      <!-- Features band -->
+      <section class="band features-band">
+        <div class="container features-grid">
+          <div class="feature-item">
+            <div class="feature-value">0 依赖</div>
+            <div class="feature-title">纯原生实现</div>
+            <p class="feature-desc">不依赖任何前端框架或工具库，原生 JS、Vue、React 等项目均可直接使用。</p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-value">全内联</div>
+            <div class="feature-title">免引入 CSS</div>
+            <p class="feature-desc">容器布局、阴影、字体回退与 SVG 图形全部内联输出，避免宿主样式污染。</p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-value">29 类</div>
+            <div class="feature-title">遵循最新国标</div>
+            <p class="feature-desc">依据 GA 36—2018 及其第 1、2 号修改单（拖拉机号牌参照 NY 345.1）。</p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-value">~10 kB</div>
+            <div class="feature-title">矢量且轻量</div>
+            <p class="feature-desc">纯 SVG 矢量输出任意缩放清晰锐利，完整提供 ESM、CJS 与 TypeScript 类型。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Playground -->
+      <section class="band" id="playground">
+        <div class="container">
+          <div class="section-intro">
+            <span class="eyebrow">Playground</span>
             <h2>交互式预览</h2>
-            <p class="panel-desc">调整参数实时查看渲染效果，并一键复制调用代码</p>
+            <p>输入车牌号码或切换类型参数，实时生成可直接复制的调用代码。</p>
           </div>
-          <button id="copy-code" class="btn btn-outline" type="button">复制代码</button>
-        </div>
-        <div class="playground-grid">
-          <div class="playground-form">
-            <label>
-              <span>车牌号码 <em>plateNo</em></span>
-              <input id="pg-plate-no" type="text" value="京AD12345" placeholder="输入车牌号" />
-            </label>
-            <label>
-              <span>号牌类型 <em>type</em></span>
-              <select id="pg-type"></select>
-            </label>
-            <label>
-              <span>前后号牌 <em>side</em></span>
-              <select id="pg-side">
-                <option value="front">前号牌 (front)</option>
-                <option value="rear">后号牌 (rear)</option>
-              </select>
-            </label>
-            <label>
-              <span>有效期 <em>validUntil</em></span>
-              <input id="pg-valid" type="text" value="2026-12-31" placeholder="2026-12-31" />
-            </label>
-            <label>
-              <span>行驶区域 <em>regionText</em></span>
-              <input id="pg-region" type="text" value="北京市" placeholder="试验/特型临牌与区域内入境" />
-            </label>
-            <label>
-              <span>起点 <em>fromText</em></span>
-              <input id="pg-from" type="text" value="凭祥" placeholder="跨区域临时入境" />
-            </label>
-            <label>
-              <span>途经 <em>viaText</em></span>
-              <input id="pg-via" type="text" value="南宁" placeholder="跨区域临时入境" />
-            </label>
-            <label>
-              <span>终点 <em>toText</em></span>
-              <input id="pg-to" type="text" value="广州" placeholder="跨区域临时入境" />
-            </label>
-          </div>
-          <div class="playground-preview">
-            <div class="stage playground-stage" id="pg-stage"></div>
-            <pre class="code-block"><code id="pg-code"></code></pre>
+
+          <div class="preset-row" id="preset-row" aria-label="快捷预设"></div>
+
+          <div class="playground-shell">
+            <div class="pg-controls">
+              <div class="pg-form">
+                <label class="field-full">
+                  <span>车牌号码 <code>plateNo</code></span>
+                  <input id="pg-plate-no" type="text" value="京AD12345" placeholder="输入车牌号" />
+                </label>
+                <label class="field-full">
+                  <span>号牌类型 <code>type</code></span>
+                  <select id="pg-type"></select>
+                </label>
+                <label>
+                  <span>前后号牌 <code>side</code></span>
+                  <select id="pg-side">
+                    <option value="front">前号牌 (front)</option>
+                    <option value="rear">后号牌 (rear)</option>
+                  </select>
+                </label>
+                <label>
+                  <span>展示宽度 <code>size</code></span>
+                  <input id="pg-size" type="number" min="60" max="600" value="320" />
+                </label>
+                <label class="field-full" id="field-valid">
+                  <span>有效期 <code>validUntil</code></span>
+                  <input id="pg-valid" type="text" value="2026-12-31" placeholder="2026-12-31" />
+                </label>
+                <label class="field-full" id="field-region">
+                  <span>行驶区域 <code>regionText</code></span>
+                  <input id="pg-region" type="text" value="北京市" placeholder="例如：北京市 / 广西凭祥市" />
+                </label>
+                <label id="field-from">
+                  <span>起点 <code>fromText</code></span>
+                  <input id="pg-from" type="text" value="凭祥" />
+                </label>
+                <label id="field-via">
+                  <span>途经 <code>viaText</code></span>
+                  <input id="pg-via" type="text" value="南宁" />
+                </label>
+                <label class="field-full" id="field-to">
+                  <span>终点 <code>toText</code></span>
+                  <input id="pg-to" type="text" value="广州" />
+                </label>
+              </div>
+            </div>
+
+            <div class="pg-output">
+              <div class="pg-stage-wrap">
+                <div class="stage pg-stage" id="pg-stage"></div>
+                <div class="pg-stage-meta" id="pg-stage-meta"></div>
+              </div>
+              <div class="code-panel">
+                <div class="code-tabs">
+                  <div class="code-tab-group" role="tablist" aria-label="调用方式">
+                    <button class="code-tab is-active" data-mode="mount" type="button">DOM 挂载</button>
+                    <button class="code-tab" data-mode="html" type="button">HTML 字符串</button>
+                    <button class="code-tab" data-mode="svg" type="button">纯 SVG</button>
+                  </div>
+                  <button id="copy-code" class="copy-btn copy-btn-dark" type="button">复制代码</button>
+                </div>
+                <pre class="code-pre"><code id="pg-code"></code></pre>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="toolbar" aria-label="画廊工具栏">
-        <div class="toolbar-info">
-          <span class="toolbar-title">全部号牌一览</span>
-          <span class="toolbar-count" id="plate-count"></span>
-        </div>
-        <div class="slider-wrap">
-          <label class="slider-label" for="plate-width">
-            <span>展示宽度</span>
-            <strong id="plate-width-value">200px</strong>
-          </label>
-          <input id="plate-width" type="range" min="60" max="600" step="1" value="200" />
+      <!-- Gallery -->
+      <section class="band band-subtle" id="gallery">
+        <div class="container">
+          <div class="section-intro section-intro-row">
+            <div>
+              <span class="eyebrow">Gallery</span>
+              <h2>全部号牌图鉴</h2>
+              <p>主标题为标准规范中文名，次要信息为对应的英文类型枚举。临时号牌仅展示有内容状态。</p>
+            </div>
+            <div class="width-control">
+              <label for="plate-width">宽度 <strong id="plate-width-value">200px</strong></label>
+              <input id="plate-width" type="range" min="80" max="420" step="1" value="200" />
+            </div>
+          </div>
+
+          <div class="filter-bar" id="filter-bar" role="tablist" aria-label="号牌分类筛选"></div>
+          <div id="gallery-root"></div>
         </div>
       </section>
 
-      <div id="gallery"></div>
+      <!-- Color inference -->
+      <section class="band" id="colors">
+        <div class="container">
+          <div class="section-intro">
+            <span class="eyebrow">Color Inference</span>
+            <h2>按颜色自动推导</h2>
+            <p>
+              未传 <code>type</code> 时，可仅传入 <code>color</code>（覆盖全部 8 个枚举值）；黑色号牌会结合号码特征自动识别使馆、领馆或港澳车牌。
+            </p>
+          </div>
+          <div class="plate-grid" id="color-grid"></div>
+        </div>
+      </section>
 
-      <footer class="footer">
-        <p>仅用于界面展示与示意；字符采用系统窄体无衬线字体回退，金属号牌底色为视觉近似值。</p>
-      </footer>
+      <!-- Usage -->
+      <section class="band band-subtle" id="usage">
+        <div class="container usage-grid">
+          <div class="usage-copy">
+            <span class="eyebrow">Quick Start</span>
+            <h2>三步接入你的项目</h2>
+            <p>无需配置 Sass、Tailwind 或任何框架插件，导出函数开箱即用，自适应容器或定宽等比缩放均可。</p>
+            <ol class="steps">
+              <li>
+                <strong>安装依赖</strong>
+                <span>使用 npm、pnpm 或 yarn 安装 <code>china-license-plate</code>。</span>
+              </li>
+              <li>
+                <strong>传入号码与类型</strong>
+                <span>指定 <code>type</code> 或仅传 <code>color</code>，自动去除空格、圆点与连字符。</span>
+              </li>
+              <li>
+                <strong>按需更新或卸载</strong>
+                <span><code>mountLicensePlate</code> 返回 <code>update</code> 与 <code>destroy</code> 句柄。</span>
+              </li>
+            </ol>
+          </div>
+          <div class="code-panel">
+            <div class="code-tabs">
+              <div class="code-tab-group">
+                <span class="code-filename">example.ts</span>
+              </div>
+              <button id="copy-usage" class="copy-btn copy-btn-dark" type="button">复制代码</button>
+            </div>
+            <pre class="code-pre"><code id="usage-code">import {
+  mountLicensePlate,
+  renderLicensePlate,
+  renderLicensePlateSvg
+} from 'china-license-plate';
+
+// 1. 挂载到 DOM（支持动态更新）
+const plate = mountLicensePlate(document.getElementById('app')!, {
+  plateNo: '京AD12345',
+  type: 'smallNewEnergy',
+  size: 200
+});
+
+// 2. 生成带完整内联样式的 HTML 字符串
+const html = renderLicensePlate({
+  plateNo: '京A0006警',
+  type: 'policeCar',
+  side: 'rear'
+});
+
+// 3. 仅获取纯 SVG 字符串
+const svg = renderLicensePlateSvg({
+  plateNo: '粤ZF023港',
+  color: 'black'
+});</code></pre>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-left">
+          <strong>china-license-plate</strong>
+          <span>仅用于界面展示与示意；字符为系统窄体无衬线字体回退，金属底色为视觉近似值。</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/liuyuan22/china-license-plate" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://www.npmjs.com/package/china-license-plate" target="_blank" rel="noreferrer">npm</a>
+          <a
+            href="https://github.com/liuyuan22/china-license-plate/blob/main/LICENSE"
+            target="_blank"
+            rel="noreferrer"
+          >
+            MIT License
+          </a>
+        </div>
+      </div>
+    </footer>
+
     <script type="module" src="./main.ts"></script>
   </body>
 </html>

@@ -84,12 +84,11 @@ const HERO_SAMPLES: Sample[] = [
     subLabel: 'type="largeNewEnergy" side="rear"'
   },
   {
-    key: 'h-temp',
-    plateNo: '京A00001',
-    type: 'tempOrdinaryPassenger',
-    validUntil: '2026-12-31',
-    name: '普通机动车临时行驶车号牌',
-    subLabel: 'type="tempOrdinaryPassenger"'
+    key: 'h-embassy',
+    plateNo: '224578使',
+    type: 'embassyCar',
+    name: '使馆汽车号牌',
+    subLabel: 'type="embassyCar"'
   }
 ];
 
@@ -715,7 +714,7 @@ for (const sample of HERO_SAMPLES) {
     plateNo: sample.plateNo,
     type: sample.type,
     side: sample.side,
-    size: sample.type === 'tempOrdinaryPassenger' ? 148 : 196,
+    size: 196,
     validUntil: sample.validUntil
   });
   btn.addEventListener('click', () => {
@@ -878,8 +877,21 @@ for (const f of filters) {
   filterBar.appendChild(btn);
 }
 
-galleryRoot.style.setProperty('--card-min-width', `${Math.max(132, currentWidth + 56)}px`);
-colorGrid.style.setProperty('--card-min-width', `${Math.max(132, currentWidth + 56)}px`);
+const getStageHeight = (width: number): string => {
+  // 最高宽高比来自临时入境摩托车 (88×60 ≈ 0.682)，统一按最大高度 + 上下留白锁定容器尺寸
+  return `${Math.max(108, Math.ceil(width * (60 / 88)) + 36)}px`;
+};
+
+const applyGridMetrics = (width: number): void => {
+  const minW = `${Math.max(132, width + 56)}px`;
+  const stageH = getStageHeight(width);
+  galleryRoot.style.setProperty('--card-min-width', minW);
+  galleryRoot.style.setProperty('--stage-height', stageH);
+  colorGrid.style.setProperty('--card-min-width', minW);
+  colorGrid.style.setProperty('--stage-height', stageH);
+};
+
+applyGridMetrics(currentWidth);
 
 for (const group of GALLERY_GROUPS) {
   const section = document.createElement('section');
@@ -917,9 +929,7 @@ applyFilter('all');
 widthSlider.addEventListener('input', () => {
   currentWidth = Number(widthSlider.value);
   widthValue.textContent = `${currentWidth}px`;
-  const minW = `${Math.max(132, currentWidth + 56)}px`;
-  galleryRoot.style.setProperty('--card-min-width', minW);
-  colorGrid.style.setProperty('--card-min-width', minW);
+  applyGridMetrics(currentWidth);
   for (const entry of allGalleryMounts) {
     entry.handle.update({
       plateNo: entry.sample.plateNo,

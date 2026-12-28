@@ -803,6 +803,7 @@ body {
 }
 
 .plate-tile .stage {
+  height: var(--stage-height, 168px);
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;

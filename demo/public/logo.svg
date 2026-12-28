@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="clp-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <linearGradient id="clp-yellow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd217" />
+      <stop offset="100%" stop-color="#eab300" />
+    </linearGradient>
+    <linearGradient id="clp-green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#66c274" />
+      <stop offset="100%" stop-color="#2f9b53" />
+    </linearGradient>
+    <linearGradient id="clp-blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e4db3" />
+      <stop offset="55%" stop-color="#16429e" />
+      <stop offset="100%" stop-color="#113684" />
+    </linearGradient>
+  </defs>
+
+  <!-- 外层圆角徽章 -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#clp-bg)" stroke="#e2e8f0" stroke-width="2" />
+
+  <!-- 后层：黄牌边缘 -->
+  <rect x="28" y="30" width="72" height="22" rx="6" fill="url(#clp-yellow)" />
+
+  <!-- 中层：新能源绿牌边缘 -->
+  <rect x="23" y="36" width="82" height="24" rx="7" fill="url(#clp-green)" />
+
+  <!-- 主层：经典蓝牌 -->
+  <rect x="18" y="43" width="92" height="51" rx="8" fill="url(#clp-blue)" />
+  <rect x="21.5" y="46.5" width="85" height="44" rx="5.5" stroke="#ffffff" stroke-width="2.2" />
+
+  <!-- 四个腰圆安装孔 -->
+  <rect x="37" y="49.5" width="8" height="3" rx="1.5" fill="#ffffff" />
+  <rect x="83" y="49.5" width="8" height="3" rx="1.5" fill="#ffffff" />
+  <rect x="37" y="84.5" width="8" height="3" rx="1.5" fill="#ffffff" />
+  <rect x="83" y="84.5" width="8" height="3" rx="1.5" fill="#ffffff" />
+
+  <!-- 标准 2 · 5 字符抽象占位（严格左右对称 & 垂直居中） -->
+  <rect x="29.3" y="58" width="5.2" height="21" rx="2.6" fill="#ffffff" />
+  <rect x="38.5" y="58" width="5.2" height="21" rx="2.6" fill="#ffffff" />
+  <circle cx="50.2" cy="68.5" r="2.6" fill="#ffffff" />
+  <rect x="56.7" y="58" width="5.2" height="21" rx="2.6" fill="#ffffff" />
+  <rect x="65.9" y="58" width="5.2" height="21" rx="2.6" fill="#ffffff" />
+  <rect x="75.1" y="58" width="5.2" height="21" rx="2.6" fill="#ffffff" />
+  <rect x="84.3" y="58" width="5.2" height="21" rx="2.6" fill="#ffffff" />
+  <rect x="93.5" y="58" width="5.2" height="21" rx="2.6" fill="#ffffff" />
+</svg>

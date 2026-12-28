@@ -1,4 +1,8 @@
-# china-license-plate
+<p align="center">
+  <img src="https://raw.githubusercontent.com/liuyuan22/china-license-plate/main/demo/public/logo.svg" width="96" height="96" alt="china-license-plate" />
+</p>
+
+<h1 align="center">china-license-plate</h1>
 
 <p align="center">
   <strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a>

@@ -1,5 +1,7 @@
 export type ChinaLicensePlateSide = 'front' | 'rear';
 
+export type ChinaLicensePlateGlyphMode = 'vector' | 'text';
+
 export type ChinaLicensePlateColor =
   | 'blue'
   | 'yellow'
@@ -71,6 +73,8 @@ export interface ChinaLicensePlateOptions {
   toText?: string;
   /** 可选的 SVG defs ID 前缀（不传则自动生成递增唯一 ID，避免同页多张车牌冲突） */
   idPrefix?: string;
+  /** 字符渲染模式：'vector' 优先使用提取的 SVG 矢量字形（缺失字符自动回退文本），'text' 全部使用回退字体（默认 'vector'） */
+  glyphMode?: ChinaLicensePlateGlyphMode;
 }
 
 export type PlateLayout =

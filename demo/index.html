@@ -139,6 +139,13 @@
                   <span>展示宽度 <code>size</code></span>
                   <input id="pg-size" type="number" min="60" max="600" value="320" />
                 </label>
+                <label class="field-full">
+                  <span>字符渲染 <code>glyphMode</code></span>
+                  <select id="pg-glyph-mode">
+                    <option value="vector" selected>矢量字形 (vector · 缺失字符回退文本)</option>
+                    <option value="text">系统回退字体 (text)</option>
+                  </select>
+                </label>
                 <label class="field-full" id="field-valid">
                   <span>有效期 <code>validUntil</code></span>
                   <input id="pg-valid" type="text" value="2026-12-31" placeholder="2026-12-31" />
@@ -164,8 +171,23 @@
 
             <div class="pg-output">
               <div class="pg-stage-wrap">
-                <div class="stage pg-stage" id="pg-stage"></div>
-                <div class="pg-stage-meta" id="pg-stage-meta"></div>
+                <div class="stage pg-stage pg-stage-compare" id="pg-stage">
+                  <div class="compare-item">
+                    <div class="compare-badge">当前模式：<strong id="pg-mode-label">矢量字形 (vector)</strong></div>
+                    <div id="pg-mount-main"></div>
+                  </div>
+                  <div class="compare-item" id="pg-compare-wrap">
+                    <div class="compare-badge compare-badge-muted">对照：系统回退字体 (text)</div>
+                    <div id="pg-mount-compare"></div>
+                  </div>
+                </div>
+                <div class="pg-stage-meta">
+                  <span id="pg-stage-meta"></span>
+                  <label class="compare-toggle">
+                    <input id="pg-compare-toggle" type="checkbox" checked />
+                    <span>显示并排对照</span>
+                  </label>
+                </div>
               </div>
               <div class="code-panel">
                 <div class="code-tabs">
@@ -192,9 +214,15 @@
               <h2>全部号牌图鉴</h2>
               <p>主标题为标准规范中文名，次要信息为对应的英文类型枚举。临时号牌仅展示有内容状态。</p>
             </div>
-            <div class="width-control">
-              <label for="plate-width">宽度 <strong id="plate-width-value">200px</strong></label>
-              <input id="plate-width" type="range" min="80" max="420" step="1" value="200" />
+            <div class="gallery-controls">
+              <div class="glyph-switch" role="group" aria-label="字形渲染模式切换">
+                <button class="glyph-btn is-active" data-glyph="vector" type="button">矢量字形</button>
+                <button class="glyph-btn" data-glyph="text" type="button">回退字体</button>
+              </div>
+              <div class="width-control">
+                <label for="plate-width">宽度 <strong id="plate-width-value">200px</strong></label>
+                <input id="plate-width" type="range" min="80" max="420" step="1" value="200" />
+              </div>
             </div>
           </div>
 

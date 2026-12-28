@@ -1,6 +1,7 @@
 import {
   mountLicensePlate,
   type ChinaLicensePlateColor,
+  type ChinaLicensePlateGlyphMode,
   type ChinaLicensePlateOptions,
   type ChinaLicensePlateSide,
   type ChinaLicensePlateType,
@@ -552,6 +553,12 @@ const pgPlateNo = document.getElementById('pg-plate-no') as HTMLInputElement;
 const pgType = document.getElementById('pg-type') as HTMLSelectElement;
 const pgSide = document.getElementById('pg-side') as HTMLSelectElement;
 const pgSize = document.getElementById('pg-size') as HTMLInputElement;
+const pgGlyphMode = document.getElementById('pg-glyph-mode') as HTMLSelectElement;
+const pgMountMain = document.getElementById('pg-mount-main') as HTMLElement;
+const pgMountCompare = document.getElementById('pg-mount-compare') as HTMLElement;
+const pgCompareWrap = document.getElementById('pg-compare-wrap') as HTMLElement;
+const pgCompareToggle = document.getElementById('pg-compare-toggle') as HTMLInputElement;
+const pgModeLabel = document.getElementById('pg-mode-label') as HTMLElement;
 const pgValid = document.getElementById('pg-valid') as HTMLInputElement;
 const pgRegion = document.getElementById('pg-region') as HTMLInputElement;
 const pgFrom = document.getElementById('pg-from') as HTMLInputElement;
@@ -562,7 +569,6 @@ const fieldRegion = document.getElementById('field-region') as HTMLElement;
 const fieldFrom = document.getElementById('field-from') as HTMLElement;
 const fieldVia = document.getElementById('field-via') as HTMLElement;
 const fieldTo = document.getElementById('field-to') as HTMLElement;
-const pgStage = document.getElementById('pg-stage') as HTMLElement;
 const pgStageMeta = document.getElementById('pg-stage-meta') as HTMLElement;
 const pgCode = document.getElementById('pg-code') as HTMLElement;
 const copyCodeBtn = document.getElementById('copy-code') as HTMLButtonElement;
@@ -583,12 +589,16 @@ let currentCodeMode: CodeMode = 'mount';
 const buildPlaygroundOptions = (): ChinaLicensePlateOptions => {
   const type = pgType.value as ChinaLicensePlateType;
   const side = pgSide.value as ChinaLicensePlateSide;
+  const glyphMode = (pgGlyphMode.value as ChinaLicensePlateGlyphMode) || 'vector';
   const parsedSize = Number(pgSize.value);
   const opts: ChinaLicensePlateOptions = {
     plateNo: pgPlateNo.value,
     type,
     side
   };
+  if (glyphMode === 'text') {
+    opts.glyphMode = 'text';
+  }
   if (Number.isFinite(parsedSize) && parsedSize >= 60) {
     opts.size = Math.min(600, parsedSize);
   }
@@ -648,7 +658,8 @@ const formatCodeSnippet = (opts: ChinaLicensePlateOptions): string => {
   ].join('\n');
 };
 
-const pgHandle = mountLicensePlate(pgStage, buildPlaygroundOptions());
+const pgHandle = mountLicensePlate(pgMountMain, buildPlaygroundOptions());
+const pgCompareHandle = mountLicensePlate(pgMountCompare, { ...buildPlaygroundOptions(), glyphMode: 'text' });
 
 const getTypeName = (type?: ChinaLicensePlateType): string => {
   const found = ALL_TYPES.find((item) => {
@@ -659,14 +670,25 @@ const getTypeName = (type?: ChinaLicensePlateType): string => {
 
 const updatePlayground = (): void => {
   const opts = buildPlaygroundOptions();
+  const mode: ChinaLicensePlateGlyphMode = opts.glyphMode === 'text' ? 'text' : 'vector';
   pgHandle.update(opts);
+  pgCompareHandle.update({ ...opts, glyphMode: mode === 'vector' ? 'text' : 'vector' });
+  pgModeLabel.textContent = mode === 'vector' ? '矢量字形 (vector)' : '回退字体 (text)';
+  const compareBadge = pgCompareWrap.querySelector('.compare-badge');
+  if (compareBadge) {
+    compareBadge.textContent =
+      mode === 'vector' ? '对照：系统回退字体 (text)' : '对照：矢量字形 (vector)';
+  }
+  pgCompareWrap.classList.toggle('is-hidden', !pgCompareToggle.checked);
   pgCode.textContent = formatCodeSnippet(opts);
   pgStageMeta.innerHTML = '';
   const nameSpan = document.createElement('span');
   nameSpan.textContent = getTypeName(opts.type);
+  const sep = document.createTextNode(' · ');
   const codeEl = document.createElement('code');
-  codeEl.textContent = `type="${opts.type}" · side="${opts.side}"`;
+  codeEl.textContent = `type="${opts.type}" · side="${opts.side}" · glyphMode="${mode}"`;
   pgStageMeta.appendChild(nameSpan);
+  pgStageMeta.appendChild(sep);
   pgStageMeta.appendChild(codeEl);
 };
 
@@ -705,18 +727,20 @@ const loadSampleIntoPlayground = (sample: Sample, scrollToPlayground = false): v
 
 // Hero showcase
 const heroShowcase = document.getElementById('hero-showcase') as HTMLElement;
+const heroMounts: Array<{ sample: Sample; handle: MountedLicensePlate }> = [];
 for (const sample of HERO_SAMPLES) {
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'hero-plate-btn';
   btn.title = `${sample.name}（点击载入预览）`;
-  mountLicensePlate(btn, {
+  const handle = mountLicensePlate(btn, {
     plateNo: sample.plateNo,
     type: sample.type,
     side: sample.side,
     size: 196,
     validUntil: sample.validUntil
   });
+  heroMounts.push({ sample, handle });
   btn.addEventListener('click', () => {
     loadSampleIntoPlayground(sample, true);
   });
@@ -741,7 +765,7 @@ for (const preset of PRESETS) {
   presetRow.appendChild(btn);
 }
 
-for (const el of [pgPlateNo, pgType, pgSide, pgSize, pgValid, pgRegion, pgFrom, pgVia, pgTo]) {
+for (const el of [pgPlateNo, pgType, pgSide, pgSize, pgGlyphMode, pgCompareToggle, pgValid, pgRegion, pgFrom, pgVia, pgTo]) {
   el.addEventListener('input', () => {
     for (const btn of presetButtons) {
       btn.classList.remove('is-active');
@@ -781,9 +805,51 @@ const galleryRoot = document.getElementById('gallery-root') as HTMLElement;
 const colorGrid = document.getElementById('color-grid') as HTMLElement;
 
 let currentWidth = Number(widthSlider.value);
+let currentGlyphMode: ChinaLicensePlateGlyphMode = 'vector';
 let activeFilter = 'all';
 const allGalleryMounts: Array<{ sample: Sample; handle: MountedLicensePlate }> = [];
 const sectionEls = new Map<string, HTMLElement>();
+const glyphButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.glyph-btn'));
+
+const syncAllMounts = (): void => {
+  for (const entry of heroMounts) {
+    entry.handle.update({
+      plateNo: entry.sample.plateNo,
+      type: entry.sample.type,
+      side: entry.sample.side,
+      size: 196,
+      validUntil: entry.sample.validUntil,
+      glyphMode: currentGlyphMode
+    });
+  }
+  for (const entry of allGalleryMounts) {
+    entry.handle.update({
+      plateNo: entry.sample.plateNo,
+      type: entry.sample.type,
+      color: entry.sample.color,
+      side: entry.sample.side,
+      size: currentWidth,
+      validUntil: entry.sample.validUntil,
+      regionText: entry.sample.regionText,
+      fromText: entry.sample.fromText,
+      viaText: entry.sample.viaText,
+      toText: entry.sample.toText,
+      glyphMode: currentGlyphMode
+    });
+  }
+};
+
+for (const btn of glyphButtons) {
+  btn.addEventListener('click', () => {
+    currentGlyphMode = (btn.dataset.glyph as ChinaLicensePlateGlyphMode) || 'vector';
+    for (const item of glyphButtons) {
+      item.classList.toggle('is-active', item === btn);
+    }
+    pgGlyphMode.value = currentGlyphMode;
+    updatePlayground();
+    syncAllMounts();
+  });
+}
 
 const createPlateTile = (sample: Sample): HTMLElement => {
   const tile = document.createElement('div');
@@ -930,18 +996,5 @@ widthSlider.addEventListener('input', () => {
   currentWidth = Number(widthSlider.value);
   widthValue.textContent = `${currentWidth}px`;
   applyGridMetrics(currentWidth);
-  for (const entry of allGalleryMounts) {
-    entry.handle.update({
-      plateNo: entry.sample.plateNo,
-      type: entry.sample.type,
-      color: entry.sample.color,
-      side: entry.sample.side,
-      size: currentWidth,
-      validUntil: entry.sample.validUntil,
-      regionText: entry.sample.regionText,
-      fromText: entry.sample.fromText,
-      viaText: entry.sample.viaText,
-      toText: entry.sample.toText
-    });
-  }
+  syncAllMounts();
 });

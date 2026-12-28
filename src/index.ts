@@ -1,5 +1,6 @@
 export type {
   ChinaLicensePlateColor,
+  ChinaLicensePlateGlyphMode,
   ChinaLicensePlateOptions,
   ChinaLicensePlateSide,
   ChinaLicensePlateType

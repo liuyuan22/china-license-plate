@@ -1,25 +1,29 @@
 # china-license-plate
 
-零运行时依赖的原生中国机动车号牌 SVG 渲染库，依据 **GA 36—2018《中华人民共和国机动车号牌》** 及其第 1、2 号修改单实现（拖拉机号牌参照 NY 345.1）。
+<p align="center">
+  <strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a>
+</p>
 
-- 在线演示：<https://liuyuan22.github.io/china-license-plate/>
-- 样式全部内联，安装后一行 `import` 即可使用，无需额外引入 CSS
-- 支持 ESM、CJS 与完整 TypeScript 类型声明
-- 零运行时依赖，纯原生实现，可用于任何前端项目
+Zero-dependency vanilla SVG renderer for China motor vehicle license plates, following **GA 36—2018** and its **Amendments No. 1 & No. 2** (tractor plates follow NY 345.1).
 
-## 安装
+- Live Demo: <https://liuyuan22.github.io/china-license-plate/>
+- Fully inlined styles — one `import` and zero extra CSS required
+- ESM, CJS, and full TypeScript type definitions included
+- Zero runtime dependencies — works with Vanilla JS, Vue, React, or any frontend stack
+
+## Installation
 
 ```bash
 npm install china-license-plate
-# 或
+# or
 pnpm add china-license-plate
-# 或
+# or
 yarn add china-license-plate
 ```
 
-## 快速上手
+## Quick Start
 
-### 1. 挂载到 DOM（推荐）
+### 1. Mount to DOM (Recommended)
 
 ```ts
 import { mountLicensePlate } from 'china-license-plate';
@@ -30,7 +34,7 @@ const plate = mountLicensePlate(document.getElementById('app')!, {
   size: 200
 });
 
-// 动态更新
+// Update in place
 plate.update({
   plateNo: '京A12345D',
   type: 'largeNewEnergy',
@@ -38,11 +42,11 @@ plate.update({
   size: 240
 });
 
-// 销毁卸载
+// Remove from DOM
 plate.destroy();
 ```
 
-### 2. 返回 HTML 字符串（带容器与完整内联样式）
+### 2. HTML String (Container with Full Inline Styles)
 
 ```ts
 import { renderLicensePlate } from 'china-license-plate';
@@ -54,7 +58,7 @@ const html = renderLicensePlate({
 });
 ```
 
-### 3. 仅返回 `<svg>` 字符串
+### 3. Pure `<svg>` String
 
 ```ts
 import { renderLicensePlateSvg } from 'china-license-plate';
@@ -66,10 +70,10 @@ const svg = renderLicensePlateSvg({
 });
 ```
 
-### 4. 纸质临时行驶车号牌与临时入境号牌
+### 4. Temporary Paper & Temporary Entry Plates
 
 ```ts
-// 普通机动车临时行驶车号牌（第 1 号修改单：天蓝底纹，正面无“限定在…区域内行驶”）
+// Ordinary temporary plate (Amendment No. 1: sky-blue pattern, no restricted-area row on front)
 renderLicensePlate({
   plateNo: '京A00001',
   type: 'tempOrdinaryPassenger',
@@ -77,7 +81,7 @@ renderLicensePlate({
   size: 200
 });
 
-// 试验用 / 特型临时行驶车号牌（棕黄底纹，保留“限定在…区域内行驶”）
+// Test / oversized temporary plate (brown-yellow pattern, keeps restricted-area row)
 renderLicensePlate({
   plateNo: '京A0000试',
   type: 'tempTestPassenger',
@@ -86,7 +90,7 @@ renderLicensePlate({
   size: 200
 });
 
-// 跨区域临时入境汽车号牌（支持 fromText / viaText / toText）
+// Cross-region temporary entry car plate (supports fromText / viaText / toText)
 renderLicensePlate({
   plateNo: '京A00001',
   type: 'tempEntryCrossCar',
@@ -98,9 +102,9 @@ renderLicensePlate({
 });
 ```
 
-### 5. 自适应容器
+### 5. Responsive Container
 
-不传 `size` 时，车牌会按标准比例等比填充父容器：
+Omit `size` to scale proportionally and fit the parent container:
 
 ```html
 <div id="box" style="width: 240px; height: 100px;"></div>
@@ -117,52 +121,52 @@ renderLicensePlate({
 
 ### `mountLicensePlate(container, options)`
 
-将车牌挂载到指定的 `HTMLElement` 中，返回控制句柄：
+Mounts a license plate into the given `HTMLElement` and returns:
 
-- `element`: 挂载的车牌根节点 `HTMLDivElement`
-- `update(nextOptions)`: 原地更新车牌内容与样式
-- `destroy()`: 从 DOM 中移除车牌节点
+- `element`: mounted root `HTMLDivElement`
+- `update(nextOptions)`: updates the plate in place
+- `destroy()`: removes the plate element from the DOM
 
 ### `renderLicensePlate(options)`
 
-返回包含外层 `<div>` 容器与完整内联样式的 HTML 字符串。
+Returns an HTML string containing the wrapper `<div>` with full inline styles and the `<svg>`.
 
 ### `renderLicensePlateSvg(options)`
 
-仅返回 `<svg>...</svg>` 字符串（含 `display:block;width:100%;height:100%` 内联样式）。
+Returns only the `<svg>...</svg>` string with `display:block;width:100%;height:100%` inline styles.
 
 ### `ChinaLicensePlateOptions`
 
-| 参数 | 类型 | 默认值 | 说明 |
+| Option | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `plateNo` | `string` | 必填 | 车牌号码（自动去除空格、圆点、连字符并转大写） |
-| `type` | `ChinaLicensePlateType` | - | 号牌类型；传入时优先于 `color` |
-| `color` | `ChinaLicensePlateColor` | - | 号牌颜色（未传 `type` 时推导类型；`black` 会结合号码自动推断港澳/领馆/使馆） |
-| `side` | `'front' \| 'rear'` | `'front'` | 前后号牌（影响大型汽车单/双行、大型新能源孔位、警用汽车圆点/横杠） |
-| `size` | `number` | - | 宽度（px），高度按标准比例等比缩放；不传时自适应父容器 |
-| `validUntil` | `string` | - | 有效期（仅纸质临牌与临时入境生效，支持 `YYYY-MM-DD` / `YYYY.MM.DD` / `YYYY/MM/DD` / `YYYY年MM月DD日`） |
-| `regionText` | `string` | - | 行驶区域（仅试验用/特型临牌与区域内临时入境生效） |
-| `fromText` | `string` | - | 起点地名（仅跨区域临时入境生效） |
-| `viaText` | `string` | - | 途经地名（仅跨区域临时入境生效） |
-| `toText` | `string` | - | 终点地名（仅跨区域临时入境生效） |
-| `idPrefix` | `string` | 自动生成 | 可选的 SVG `<defs>` ID 前缀 |
+| `plateNo` | `string` | Required | Plate number (spaces, dots, hyphens are stripped and uppercased automatically) |
+| `type` | `ChinaLicensePlateType` | - | Explicit plate type; takes precedence over `color` |
+| `color` | `ChinaLicensePlateColor` | - | Plate color (infers type when `type` is omitted; `black` checks suffix/position for embassy, consulate, or HK/Macau) |
+| `side` | `'front' \| 'rear'` | `'front'` | Front or rear plate (affects large car single/double row, large NEV hole positions, and police dot/dash separator) |
+| `size` | `number` | - | Plate width in px (height scales proportionally); omit to fit parent container |
+| `validUntil` | `string` | - | Validity date (paper temporary & entry plates only; supports `YYYY-MM-DD`, `YYYY.MM.DD`, `YYYY/MM/DD`, `YYYY年MM月DD日`) |
+| `regionText` | `string` | - | Restricted driving area (test/oversized temporary & local temporary entry plates only) |
+| `fromText` | `string` | - | Origin city/port (cross-region temporary entry plates only) |
+| `viaText` | `string` | - | Via city (cross-region temporary entry plates only) |
+| `toText` | `string` | - | Destination city (cross-region temporary entry plates only) |
+| `idPrefix` | `string` | Auto | Optional SVG `<defs>` ID prefix |
 
-## 支持的号牌类型
+## Supported Plate Types
 
-- **汽车金属与新能源**：`smallCar`、`largeCar`（前单后双）、`trailer`、`smallNewEnergy`、`largeNewEnergy`（区分前后孔位）、`coachCar`、`policeCar`（前圆点后横杠）、`embassyCar`、`consulateCar`、`hkMacauCar`
-- **摩托车 / 低速车 / 拖拉机**：`motorcycle`、`lightMotorcycle`、`embassyMotorcycle`、`consulateMotorcycle`、`coachMotorcycle`、`policeMotorcycle`、`lowSpeed`、`tractor`、`coachTractor`、`tempTractor`
-- **纸质临时与临时入境**：`tempOrdinaryPassenger`、`tempOrdinaryOther`、`tempTestPassenger`、`tempTestOther`、`tempOversized`、`tempEntryLocalCar`、`tempEntryCrossCar`、`tempEntryLocalMotorcycle`、`tempEntryCrossMotorcycle`
-- **兜底**：`unknown`
+- **Metal Cars & NEV**: `smallCar`, `largeCar` (single front / double rear), `trailer`, `smallNewEnergy`, `largeNewEnergy` (distinct front/rear mounting holes), `coachCar`, `policeCar` (dot front / dash rear), `embassyCar`, `consulateCar`, `hkMacauCar`
+- **Motorcycles / Low-speed / Tractors**: `motorcycle`, `lightMotorcycle`, `embassyMotorcycle`, `consulateMotorcycle`, `coachMotorcycle`, `policeMotorcycle`, `lowSpeed`, `tractor`, `coachTractor`, `tempTractor`
+- **Paper Temporary & Temporary Entry**: `tempOrdinaryPassenger`, `tempOrdinaryOther`, `tempTestPassenger`, `tempTestOther`, `tempOversized`, `tempEntryLocalCar`, `tempEntryCrossCar`, `tempEntryLocalMotorcycle`, `tempEntryCrossMotorcycle`
+- **Fallback**: `unknown`
 
-> 完整交互示例请查看[在线演示页](https://liuyuan22.github.io/china-license-plate/)。
+> See the [online demo](https://liuyuan22.github.io/china-license-plate/) for interactive examples and all plate styles.
 
-## 开发与贡献
+## Development & Contributing
 
-本地调试、构建、CI/CD 与发版说明请查阅 [CONTRIBUTING.md](./CONTRIBUTING.md)。
+Please see [CONTRIBUTING.md](./CONTRIBUTING.md) ([简体中文](./CONTRIBUTING.zh-CN.md)).
 
-## 声明
+## Disclaimer
 
-本项目仅用于界面展示与示意，字符采用系统窄体无衬线字体回退，金属号牌底色为视觉近似值，不构成官方制牌软件或标准文件。
+For UI display and illustration purposes only. Glyphs fall back to system condensed sans-serif fonts, and metal plate colors are visual approximations. This package is not official plate-manufacturing software.
 
 ## License
 

@@ -1,98 +1,104 @@
-# 开发与维护指南
+# Contributing & Development Guide
 
-本文档面向 `china-license-plate` 的开发者与维护者，使用说明请参阅 [README.md](./README.md)。
+<p align="center">
+  <strong>English</strong> · <a href="./CONTRIBUTING.zh-CN.md">简体中文</a>
+</p>
 
-## 环境要求
+This guide is for developers and maintainers of `china-license-plate`. For usage documentation, see [README.md](./README.md).
 
-- Node.js >= 18（CI 发版使用 Node 24）
-- npm >= 9（若使用 npm Trusted Publishing OIDC 需 npm >= 11.5.1）
+## Requirements
 
-## 目录结构
+- Node.js >= 18 (CI release workflow uses Node 24)
+- npm >= 9 (npm >= 11.5.1 for npm Trusted Publishing OIDC)
+
+## Project Structure
 
 ```text
 china-license-plate/
 ├── src/
-│   ├── index.ts         # 包入口，导出 API 与公共类型
-│   ├── core.ts          # GA 36—2018（含第 1、2 号修改单）规格、色板、几何计算
-│   └── render.ts        # SVG / HTML 字符串与原生 DOM 挂载渲染（内联样式）
+│   ├── index.ts         # Package entry exporting API and public types
+│   ├── core.ts          # GA 36—2018 (incl. Amendments 1 & 2) specs, themes, and geometry
+│   └── render.ts        # SVG / HTML string and DOM mounting renderer (inline styles)
 ├── demo/
-│   ├── index.html       # 在线展示页入口
-│   ├── main.ts          # 交互式 Playground 与全类型画廊
-│   ├── style.css        # 展示页自身样式
-│   └── vite.config.ts   # Vite 配置（通过 PAGES_BASE 控制 GitHub Pages 路径）
+│   ├── index.html       # Landing page entry
+│   ├── main.ts          # Playground, gallery, filter tabs, and color inference showcase
+│   ├── style.css        # Landing page styles
+│   └── vite.config.ts   # Vite config (PAGES_BASE controls GitHub Pages base path)
 ├── .github/workflows/
-│   ├── ci.yml           # PR / push main：类型检查、库构建、展示页构建
-│   ├── pages.yml        # push main：自动部署 GitHub Pages
-│   └── release.yml      # push v* tag：校验版本、构建、发布 npm 与 GitHub Release
+│   ├── ci.yml           # PR / push main: typecheck, library build, demo build
+│   ├── pages.yml        # push main: auto-deploy GitHub Pages
+│   └── release.yml      # push v* tag: verify version, build, publish to npm & GitHub Release
 ├── package.json
 ├── tsconfig.json
 └── tsup.config.ts
 ```
 
-## 常用命令
+## Common Commands
 
 ```bash
-# 安装依赖
+# Install dependencies
 npm install
 
-# 启动展示页本地开发服务（默认 http://localhost:5173）
+# Start demo dev server (http://localhost:5173)
 npm run dev
 
-# TypeScript 类型检查
+# Type-check TypeScript
 npm run typecheck
 
-# 打包库产物（生成 dist/index.js、dist/index.cjs 及 .d.ts/.d.cts）
+# Build library bundles (dist/index.js, dist/index.cjs, .d.ts, .d.cts)
 npm run build
 
-# 构建展示页（模拟 GitHub Pages 二级路径）
+# Build demo with GitHub Pages base path
 PAGES_BASE=/china-license-plate/ npm run demo:build
 
-# 本地预览已构建的展示页
+# Preview built demo locally
 npm run demo:preview
 
-# 预览 npm 发布包内容（确保只有 dist、README.md、LICENSE、package.json）
+# Inspect npm tarball contents (should only include dist, README*, LICENSE, package.json)
 npm pack --dry-run
 ```
 
-## 开发约束
+## Guidelines
 
-- **零运行时依赖**：`src/` 下不得引入第三方运行时依赖（如 `lodash` 等），保持开箱即用和最小体积。
-- **内联样式**：核心库渲染的所有容器样式、字体栈与 SVG 属性必须保持内联，不依赖外部 CSS 或构建工具插件。
-- **HTTP 安全上下文兼容**：禁止使用 `crypto.randomUUID()` 等仅限 HTTPS 的 API；SVG `<defs>` ID 统一使用 `render.ts` 中的自增计数器生成。
-- **标准依据**：号牌外观与分类以 **GA 36—2018** 及其第 1、2 号修改单为准（修改单覆盖条款以修改单为准，未覆盖条款以原标准为准；拖拉机号牌参照 NY 345.1）。
+- **Zero runtime dependencies**: Do not add third-party runtime dependencies inside `src/`.
+- **Inline styles**: All container styles, font stacks, and SVG attributes emitted by `src/` must remain inline so consumers need no extra CSS or preprocessor setup.
+- **HTTP-safe APIs**: Do not use secure-context-only APIs such as `crypto.randomUUID()`. SVG `<defs>` IDs use the incremental counter in `src/render.ts`.
+- **Standard compliance**: Visual layout and categories follow **GA 36—2018** and its **Amendments No. 1 & No. 2** (amendments override the original clauses where updated; tractor plates follow NY 345.1).
 
-## CI / CD 工作流
+## CI / CD Workflows
 
-1. **`ci.yml`**：每次推送 `main` 或发起 PR 时执行 `typecheck`、`build` 与 `demo:build`。
-2. **`pages.yml`**：每次推送 `main`（或手动触发 `workflow_dispatch`）时自动构建 `demo/` 并部署至 [GitHub Pages](https://liuyuan22.github.io/china-license-plate/)。
-3. **`release.yml`**：仅在推送 `v*` tag 时触发，不会因 `main` 普通更新自动发布 npm：
-   - 校验 tag 版本号与 `package.json` 中的 `version` 一致；
-   - 执行 `npm ci`、`npm run typecheck`、`npm run build`；
-   - 执行 `npm publish --provenance --access public`；
-   - 自动创建 GitHub Release 并生成 Release Notes。
+1. **`ci.yml`**: Runs `typecheck`, `build`, and `demo:build` on every PR and push to `main`.
+2. **`pages.yml`**: Automatically builds `demo/` and deploys to [GitHub Pages](https://liuyuan22.github.io/china-license-plate/) on push to `main` (or manual `workflow_dispatch`).
+3. **`release.yml`**: Triggered only when pushing a `v*` tag (normal pushes to `main` do **not** publish to npm):
+   - Verifies that the tag version matches `package.json`'s `version`;
+   - Runs `npm ci`, `npm run typecheck`, and `npm run build`;
+   - Runs `npm publish --provenance --access public`;
+   - Creates a GitHub Release with generated release notes.
 
-## 发版流程
+## Release Process
 
-### 首次绑定 npm Trusted Publishing（OIDC，仅需一次）
+### One-time npm Trusted Publishing (OIDC) Setup
 
-`0.1.0` 在本地执行 `npm publish --access public` 完成占位后：
+After the initial `0.1.0` publish:
 
-1. 登录 [npmjs.com](https://www.npmjs.com/)，进入 `china-license-plate` 包的 **Settings → Trusted Publisher**。
-2. 绑定 GitHub 仓库：
-   - Owner: `liuyuan22`
-   - Repository: `china-license-plate`
-   - Workflow filename: `release.yml`
-3. 绑定完成后，后续版本无需配置 `NPM_TOKEN` Secret，直接推 tag 即可由 CI 自动发布并携带 provenance 溯源信息。
+1. Open the package **Settings → Trusted Publisher** on [npmjs.com](https://www.npmjs.com/) and select **GitHub Actions**.
+2. Fill in:
+   - **Organization or user**: `liuyuan22`
+   - **Repository**: `china-license-plate`
+   - **Workflow filename**: `release.yml`
+   - **Environment name**: leave empty
+   - **Allowed actions**: check **`Allow npm publish`** (required for direct fully automated `npm publish` in `release.yml`)
+3. Save the connection. The first CI tag release validates the configuration.
 
-### 日常发版
+### Routine Releases
 
-确保 `main` 分支工作区干净且已通过检查后，执行：
+Make sure `main` is clean and checks pass, then run:
 
 ```bash
-npm version patch   # 补丁版本；次版本用 minor，主版本用 major
+npm version patch   # or minor / major
 git push origin main --follow-tags
 ```
 
-`npm version` 会自动完成：更新 `package.json` 与 `package-lock.json` 版本号 → 创建 git commit → 创建 `vX.Y.Z` tag。`--follow-tags` 会一并推送 tag 并触发 `release.yml`。
+`npm version` updates `package.json` and `package-lock.json`, commits the bump, and creates the matching `vX.Y.Z` tag. Pushing with `--follow-tags` triggers `release.yml`.
 
-> 请勿仅手动执行 `git tag vX.Y.Z` 而不修改 `package.json` 版本号，否则 CI 版本校验会失败。
+> Do not create a `vX.Y.Z` tag manually without updating `package.json`, or the CI version check will fail.

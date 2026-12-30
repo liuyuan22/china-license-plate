@@ -486,7 +486,7 @@ const takeSuffix = (value: string, expected?: string): { body: string; suffix: s
   if (SPECIAL_SUFFIXES.includes(last)) {
     return { body: value.slice(0, -1), suffix: last };
   }
-  return { body: value, suffix: expected || '' };
+  return { body: value, suffix: '' };
 };
 
 const makeGlyph = (
@@ -730,10 +730,25 @@ export const buildGeometry = (
       { key: 'tr', cx: 195, cy: 12.5, r: 3.5 }
     ];
     const isConsulate = spec.type === 'consulateMotorcycle';
-    const clean = isConsulate ? Array.from(raw.replace(/领/g, '')) : chars;
-    const topLeft = clean.slice(0, 1);
-    const topRight = isConsulate ? ['领'] : clean.slice(1, 2);
-    const bottom = isConsulate ? clean.slice(1) : suffix ? [...clean.slice(2), suffix] : clean.slice(2);
+    const rawChars = Array.from(raw);
+    let topLeft = chars.slice(0, 1);
+    let topRight = chars.slice(1, 2);
+    let bottom = suffix ? [...chars.slice(2), suffix] : chars.slice(2);
+    if (isConsulate) {
+      if (rawChars[1] === '领') {
+        topLeft = rawChars.slice(0, 1);
+        topRight = ['领'];
+        bottom = rawChars.slice(2);
+      } else if (rawChars.length >= 2 && rawChars[rawChars.length - 1] === '领') {
+        topLeft = rawChars.slice(0, 1);
+        topRight = ['领'];
+        bottom = rawChars.slice(1, -1);
+      } else {
+        topLeft = rawChars.slice(0, 1);
+        topRight = rawChars.slice(1, 2);
+        bottom = rawChars.slice(2);
+      }
+    }
     const isPolice = spec.type === 'policeMotorcycle';
     const dotSize = isPolice ? 14 : 10;
     const colorOf = (char: string, i: number): string | undefined => {

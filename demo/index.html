@@ -19,7 +19,9 @@
           <a href="#playground">在线体验</a>
           <a href="#gallery">号牌图鉴</a>
           <a href="#colors">颜色推导</a>
+          <!-- dev-only:start -->
           <a href="#glyphs">字形总览</a>
+          <!-- dev-only:end -->
           <a href="#usage">快速上手</a>
         </nav>
         <div class="nav-actions">
@@ -224,6 +226,7 @@
         </div>
       </section>
 
+      <!-- dev-only:start -->
       <!-- Vector Glyphs -->
       <section class="band band-subtle" id="glyphs">
         <div class="container">
@@ -235,6 +238,7 @@
           <div id="glyphs-root"></div>
         </div>
       </section>
+      <!-- dev-only:end -->
 
       <!-- Usage -->
       <section class="band" id="usage">
@@ -299,7 +303,7 @@ const svg = renderLicensePlateSvg({
       <div class="container footer-inner">
         <div class="footer-left">
           <strong>china-license-plate</strong>
-          <span>仅用于界面展示与示意；常规及新能源号牌主字符为内置 SVG 矢量路径（中文缺失由设计师字形补齐），金属底色为视觉近似值。</span>
+          <span>仅用于界面展示与示意；常规及新能源号牌主字符为内置 SVG 矢量路径，金属底色为视觉近似值。</span>
         </div>
         <div class="footer-links">
           <a href="https://github.com/liuyuan22/china-license-plate" target="_blank" rel="noreferrer">GitHub</a>

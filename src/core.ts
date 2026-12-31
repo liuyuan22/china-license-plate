@@ -262,10 +262,10 @@ const GREEN_THEME = makeTheme(METAL_BASE, {
     ['60%', '#0f7d46'],
     ['100%', '#0b6639']
   ],
-  borderInset: 2.5,
-  borderWidth: 2.5,
-  cornerRadius: 8,
-  innerCornerRadius: 5.5
+  borderInset: 3,
+  borderWidth: 3,
+  cornerRadius: 10,
+  innerCornerRadius: 7
 });
 const LARGE_NEV_THEME = makeTheme(NEV_BASE, { background: '#eca748', holeStyle: 'solid' });
 const SMALL_NEV_THEME = makeTheme(NEV_BASE, {
@@ -313,10 +313,10 @@ const TEMP_TRACTOR_THEME = makeTheme(
     color: '#141414',
     borderColor: '#141414',
     separatorColor: '#141414',
-    borderInset: 2.5,
-    borderWidth: 2.5,
-    cornerRadius: 8,
-    innerCornerRadius: 5.5,
+    borderInset: 3,
+    borderWidth: 3,
+    cornerRadius: 10,
+    innerCornerRadius: 7,
     holes: false
   }
 );
@@ -431,13 +431,13 @@ export const getSpec = (type: ChinaLicensePlateType, side: ChinaLicensePlateSide
     });
   }
   if (type === 'tractor') {
-    return makeSpec(type, 'tractor', 220, 140, GREEN_THEME);
+    return makeSpec(type, 'tractor', 300, 165, GREEN_THEME);
   }
   if (type === 'coachTractor') {
-    return makeSpec(type, 'tractor', 220, 140, GREEN_THEME, { suffix: '学' });
+    return makeSpec(type, 'tractor', 300, 165, GREEN_THEME, { suffix: '学' });
   }
   if (type === 'tempTractor') {
-    return makeSpec(type, 'tractor', 220, 140, TEMP_TRACTOR_THEME, { suffix: '临', isPaper: true });
+    return makeSpec(type, 'tractor', 300, 165, TEMP_TRACTOR_THEME, { suffix: '临', isPaper: true });
   }
   return makeSpec('unknown', 'unknown', 440, 140, UNKNOWN_THEME);
 };
@@ -534,13 +534,15 @@ const makeSlotHole = (key: string, x: number, centerY: number, width = 15, heigh
   return { key, x, y: centerY - height / 2, width, height, rx: height / 2 };
 };
 
-const makeCarHoles = (w: number, h: number, leftX: number): PlateHole[] => {
-  const rx = w - leftX - 15;
+// leftCenterX 为左侧腰孔左半圆圆心 X（GA 36—2018 标注 15 为两半圆圆心距、两端 R4 → 总宽 23、总高 8）
+const makeCarHoles = (w: number, h: number, leftCenterX: number): PlateHole[] => {
+  const lx = leftCenterX - 4;
+  const rx = w - leftCenterX - 19;
   return [
-    makeSlotHole('tl', leftX, 12.5),
-    makeSlotHole('tr', rx, 12.5),
-    makeSlotHole('bl', leftX, h - 12.5),
-    makeSlotHole('br', rx, h - 12.5)
+    makeSlotHole('tl', lx, 12.5, 23, 8),
+    makeSlotHole('tr', rx, 12.5, 23, 8),
+    makeSlotHole('bl', lx, h - 12.5, 23, 8),
+    makeSlotHole('br', rx, h - 12.5, 23, 8)
   ];
 };
 
@@ -781,7 +783,7 @@ export const buildGeometry = (
   }
 
   if (spec.layout === 'lowSpeed') {
-    base.holes = [makeSlotHole('tl', 15, 12.5, 15, 8), makeSlotHole('tr', 270, 12.5, 15, 8)];
+    base.holes = [makeSlotHole('tl', 11, 12.5, 23, 8), makeSlotHole('tr', 266, 12.5, 23, 8)];
     const topLeft = chars.slice(0, 1);
     const topRight = chars.slice(1, 2);
     const bottom = suffix ? [...chars.slice(2), suffix] : chars.slice(2);
@@ -801,24 +803,32 @@ export const buildGeometry = (
     return base;
   }
 
-  // 拖拉机（NY 345.1 图 B.26 / B.27）
-  base.holes = spec.theme.holes ? [makeSlotHole('tl', 14, 12.5, 16, 6.5), makeSlotHole('tr', 190, 12.5, 16, 6.5)] : [];
+  // 拖拉机（NY 345.1—2005 图 1 / 图 2 / 图 3：300×165，4-R10）
+  // 上部腰孔中心距 10、两端 R4 → 总尺寸 18×8（左缘 x=16 / 266，cy=17.5）；下部圆孔 ∅7 距内框上缘 8 → cy=152.5
+  base.holes = spec.theme.holes
+    ? [
+        makeSlotHole('tl', 16, 17.5, 18, 8),
+        makeSlotHole('tr', 266, 17.5, 18, 8),
+        { key: 'bl', cx: 64.5, cy: 152.5, r: 3.5 },
+        { key: 'br', cx: 235.5, cy: 152.5, r: 3.5 }
+      ]
+    : [];
   const topLeft = chars.slice(0, 1);
   const topRight = chars.slice(1, 3);
   const bottom = suffix ? [...chars.slice(3), suffix] : chars.slice(3);
   base.glyphs = [
     ...(topLeft.length === 1 && topRight.length === 2
       ? [
-          makeGlyph('tt-0', topLeft[0], 42, 12, 34, 44),
-          makeGlyph('tt-1', topRight[0], 112, 12, 28, 44),
-          makeGlyph('tt-2', topRight[1], 146, 12, 28, 44)
+          makeGlyph('tt-0', topLeft[0], 65, 10, 45, 45),
+          makeGlyph('tt-1', topRight[0], 160, 10, 30, 45),
+          makeGlyph('tt-2', topRight[1], 205, 10, 30, 45)
         ]
-      : makeDistributedRow([...topLeft, ...topRight], 40, 180, 12, 44, 14, 'tt')),
+      : makeDistributedRow([...topLeft, ...topRight], 65, 235, 10, 45, 15, 'tt')),
     ...(bottom.length === 5
       ? bottom.map((c, i) => {
-          return makeGlyph(`tb-${i}`, c, 14 + i * 40, 66, 32, 62);
+          return makeGlyph(`tb-${i}`, c, 13.5 + i * 57, 65, 45, 90);
         })
-      : makeDistributedRow(bottom, 14, 206, 66, 62, 8, 'tb'))
+      : makeDistributedRow(bottom, 13.5, 286.5, 65, 90, 12, 'tb'))
   ];
   return base;
 };

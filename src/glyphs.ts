@@ -199,7 +199,14 @@ export const WIDE_LETTERS: Record<string, VectorGlyph> = {
   'Z': { w: 69, h: 60, d: 'M68.9 59.8L0.9 59.8L1 49.4L48.8 10.4L0.1 10.3L0 0L66.7 0.1L66.8 6.6L66.3 7.3L66.2 10L37.5 32.9L18.7 49.3L33.5 49.7L68.1 49.7L68.7 51.6Z' },
 };
 
-const STD_LAYOUTS = new Set<PlateLayout>(['singleRow', 'doubleRow', 'motorcycle', 'embassyMotorcycle']);
+const STD_LAYOUTS = new Set<PlateLayout>([
+  'singleRow',
+  'doubleRow',
+  'motorcycle',
+  'embassyMotorcycle',
+  'lowSpeed',
+  'tractor'
+]);
 const WIDE_LAYOUTS = new Set<PlateLayout>(['doubleRow', 'motorcycle', 'lowSpeed']);
 
 /**
@@ -207,7 +214,7 @@ const WIDE_LAYOUTS = new Set<PlateLayout>(['doubleRow', 'motorcycle', 'lowSpeed'
  * - 双行号牌第一行扁宽字母槽位优先使用等粗扁宽字母表（WIDE_LETTERS）
  * - 字母与数字使用对应布局的专用字形表（NEV_GLYPHS / STD_GLYPHS）
  * - 中文优先使用对应布局的专用字形表（NEV_CJK_GLYPHS / STD_CJK_GLYPHS），缺失时由 DESIGNED_CJK_GLYPHS 补齐
- * - 暂未适配的纸质/拖拉机/低速车布局返回 undefined（回退文本渲染）
+ * - 暂未适配的纸质布局返回 undefined（回退文本渲染）
  */
 export const getVectorGlyph = (char: string, layout: PlateLayout, wide = false): VectorGlyph | undefined => {
   const isCjk = CJK_RE.test(char);

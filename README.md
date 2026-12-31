@@ -11,7 +11,7 @@
 Zero-dependency vanilla SVG renderer for China motor vehicle license plates, following **GA 36—2018** and its **Amendments No. 1 & No. 2** (tractor plates follow NY 345.1).
 
 - Live Demo: <https://liuyuan22.github.io/china-license-plate/>
-- Built-in SVG vector glyphs for regular metal and new-energy plates
+- Built-in SVG vector glyphs for metal, new-energy, low-speed, and tractor plates
 - Fully inlined styles — one `import` and zero extra CSS required
 - ESM, CJS, and full TypeScript type definitions included
 - Zero runtime dependencies — works with Vanilla JS, Vue, React, or any frontend stack
@@ -171,7 +171,7 @@ Please see [CONTRIBUTING.md](./CONTRIBUTING.md) ([简体中文](./CONTRIBUTING.z
 
 ## Disclaimer
 
-For UI display and illustration purposes only. Regular metal and new-energy plate characters use built-in SVG vector paths (uncovered characters and paper/tractor/low-speed layouts fall back to system condensed sans-serif fonts), and metal plate colors are visual approximations. This package is not official plate-manufacturing software.
+For UI display and illustration purposes only. Metal, new-energy, low-speed, and tractor plate characters use built-in SVG vector paths (uncovered characters and paper temporary/entry layouts fall back to system condensed sans-serif fonts), and metal plate colors are visual approximations. This package is not official plate-manufacturing software.
 
 ## License
 

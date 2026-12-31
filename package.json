@@ -1,6 +1,6 @@
 {
   "name": "china-license-plate",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Zero-dependency China motor vehicle license plate SVG renderer following GA 36-2018 (incl. Amendments 1 & 2).",
   "type": "module",
   "main": "./dist/index.cjs",

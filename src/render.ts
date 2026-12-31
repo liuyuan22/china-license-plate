@@ -125,7 +125,7 @@ const renderGlyphs = (
   return glyphs
     .map((g) => {
       const fill = g.color || defaultColor;
-      const vector = getVectorGlyph(g.char, layout);
+      const vector = getVectorGlyph(g.char, layout, g.height > 0 && g.width / g.height >= 0.95);
       if (vector) {
         const sx = (g.width / vector.w).toFixed(4);
         const sy = (g.height / vector.h).toFixed(4);

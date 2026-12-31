@@ -745,7 +745,58 @@ for (const preset of PRESETS) {
   presetRow.appendChild(btn);
 }
 
-for (const el of [pgPlateNo, pgType, pgSide, pgSize, pgValid, pgRegion, pgFrom, pgVia, pgTo]) {
+const DEFAULT_SAMPLE_BY_TYPE: Partial<Record<ChinaLicensePlateType, Pick<Sample, 'plateNo' | 'validUntil' | 'regionText' | 'fromText' | 'viaText' | 'toText'>>> = {
+  tempOrdinaryOther: { plateNo: '京A00001', validUntil: '2026-12-31' },
+  tempTestOther: { plateNo: '京A0000试', validUntil: '2026-12-31', regionText: '北京市' }
+};
+
+for (const group of GALLERY_GROUPS) {
+  for (const item of group.items) {
+    if (item.type && !DEFAULT_SAMPLE_BY_TYPE[item.type]) {
+      DEFAULT_SAMPLE_BY_TYPE[item.type] = {
+        plateNo: item.plateNo,
+        validUntil: item.validUntil,
+        regionText: item.regionText,
+        fromText: item.fromText,
+        viaText: item.viaText,
+        toText: item.toText
+      };
+    }
+  }
+}
+
+const applyDefaultSampleForType = (type: ChinaLicensePlateType): void => {
+  const sample = DEFAULT_SAMPLE_BY_TYPE[type];
+  if (!sample) {
+    return;
+  }
+  pgPlateNo.value = sample.plateNo;
+  if (sample.validUntil) {
+    pgValid.value = sample.validUntil;
+  }
+  if (sample.regionText) {
+    pgRegion.value = sample.regionText;
+  }
+  if (sample.fromText) {
+    pgFrom.value = sample.fromText;
+  }
+  if (sample.viaText) {
+    pgVia.value = sample.viaText;
+  }
+  if (sample.toText) {
+    pgTo.value = sample.toText;
+  }
+};
+
+pgType.addEventListener('change', () => {
+  for (const btn of presetButtons) {
+    btn.classList.remove('is-active');
+  }
+  applyDefaultSampleForType(pgType.value as ChinaLicensePlateType);
+  updatePlayground();
+});
+
+for (const el of [pgPlateNo, pgSide, pgSize, pgValid, pgRegion, pgFrom, pgVia, pgTo]) {
   el.addEventListener('input', () => {
     for (const btn of presetButtons) {
       btn.classList.remove('is-active');

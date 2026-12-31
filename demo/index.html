@@ -19,6 +19,7 @@
           <a href="#playground">在线体验</a>
           <a href="#gallery">号牌图鉴</a>
           <a href="#colors">颜色推导</a>
+          <a href="#glyphs">字形总览</a>
           <a href="#usage">快速上手</a>
         </nav>
         <div class="nav-actions">
@@ -139,13 +140,6 @@
                   <span>展示宽度 <code>size</code></span>
                   <input id="pg-size" type="number" min="60" max="600" value="320" />
                 </label>
-                <label class="field-full">
-                  <span>字符渲染 <code>glyphMode</code></span>
-                  <select id="pg-glyph-mode">
-                    <option value="vector" selected>矢量字形 (vector · 缺失字符回退文本)</option>
-                    <option value="text">系统回退字体 (text)</option>
-                  </select>
-                </label>
                 <label class="field-full" id="field-valid">
                   <span>有效期 <code>validUntil</code></span>
                   <input id="pg-valid" type="text" value="2026-12-31" placeholder="2026-12-31" />
@@ -171,22 +165,11 @@
 
             <div class="pg-output">
               <div class="pg-stage-wrap">
-                <div class="stage pg-stage pg-stage-compare" id="pg-stage">
-                  <div class="compare-item">
-                    <div class="compare-badge">当前模式：<strong id="pg-mode-label">矢量字形 (vector)</strong></div>
-                    <div id="pg-mount-main"></div>
-                  </div>
-                  <div class="compare-item" id="pg-compare-wrap">
-                    <div class="compare-badge compare-badge-muted">对照：系统回退字体 (text)</div>
-                    <div id="pg-mount-compare"></div>
-                  </div>
+                <div class="stage pg-stage" id="pg-stage">
+                  <div id="pg-mount-main"></div>
                 </div>
                 <div class="pg-stage-meta">
                   <span id="pg-stage-meta"></span>
-                  <label class="compare-toggle">
-                    <input id="pg-compare-toggle" type="checkbox" checked />
-                    <span>显示并排对照</span>
-                  </label>
                 </div>
               </div>
               <div class="code-panel">
@@ -215,10 +198,6 @@
               <p>主标题为标准规范中文名，次要信息为对应的英文类型枚举。临时号牌仅展示有内容状态。</p>
             </div>
             <div class="gallery-controls">
-              <div class="glyph-switch" role="group" aria-label="字形渲染模式切换">
-                <button class="glyph-btn is-active" data-glyph="vector" type="button">矢量字形</button>
-                <button class="glyph-btn" data-glyph="text" type="button">回退字体</button>
-              </div>
               <div class="width-control">
                 <label for="plate-width">宽度 <strong id="plate-width-value">200px</strong></label>
                 <input id="plate-width" type="range" min="80" max="420" step="1" value="200" />
@@ -245,8 +224,20 @@
         </div>
       </section>
 
+      <!-- Vector Glyphs -->
+      <section class="band band-subtle" id="glyphs">
+        <div class="container">
+          <div class="section-intro">
+            <span class="eyebrow">Vector Glyphs</span>
+            <h2>矢量字形总览</h2>
+            <p>分为<strong>新能源汽车号牌</strong>（<code>43×90</code>）与<strong>普通金属号牌</strong>（<code>45×90</code>）两部分。字母与数字仅展示照片/样图提取的矢量路径；中文卡片左侧展示提取路径（未提取先保留占位框），右侧展示 <code>DESIGNED_CJK_GLYPHS</code> 设计师 <strong>fallback</strong> 兜底路径。</p>
+          </div>
+          <div id="glyphs-root"></div>
+        </div>
+      </section>
+
       <!-- Usage -->
-      <section class="band band-subtle" id="usage">
+      <section class="band" id="usage">
         <div class="container usage-grid">
           <div class="usage-copy">
             <span class="eyebrow">Quick Start</span>
@@ -308,7 +299,7 @@ const svg = renderLicensePlateSvg({
       <div class="container footer-inner">
         <div class="footer-left">
           <strong>china-license-plate</strong>
-          <span>仅用于界面展示与示意；字符为系统窄体无衬线字体回退，金属底色为视觉近似值。</span>
+          <span>仅用于界面展示与示意；常规及新能源号牌主字符为内置 SVG 矢量路径（中文缺失由设计师字形补齐），金属底色为视觉近似值。</span>
         </div>
         <div class="footer-links">
           <a href="https://github.com/liuyuan22/china-license-plate" target="_blank" rel="noreferrer">GitHub</a>

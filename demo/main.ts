@@ -552,6 +552,7 @@ const pgPlateNo = document.getElementById('pg-plate-no') as HTMLInputElement;
 const pgType = document.getElementById('pg-type') as HTMLSelectElement;
 const pgSide = document.getElementById('pg-side') as HTMLSelectElement;
 const pgSize = document.getElementById('pg-size') as HTMLInputElement;
+const pgMountMain = document.getElementById('pg-mount-main') as HTMLElement;
 const pgValid = document.getElementById('pg-valid') as HTMLInputElement;
 const pgRegion = document.getElementById('pg-region') as HTMLInputElement;
 const pgFrom = document.getElementById('pg-from') as HTMLInputElement;
@@ -562,7 +563,6 @@ const fieldRegion = document.getElementById('field-region') as HTMLElement;
 const fieldFrom = document.getElementById('field-from') as HTMLElement;
 const fieldVia = document.getElementById('field-via') as HTMLElement;
 const fieldTo = document.getElementById('field-to') as HTMLElement;
-const pgStage = document.getElementById('pg-stage') as HTMLElement;
 const pgStageMeta = document.getElementById('pg-stage-meta') as HTMLElement;
 const pgCode = document.getElementById('pg-code') as HTMLElement;
 const copyCodeBtn = document.getElementById('copy-code') as HTMLButtonElement;
@@ -648,7 +648,7 @@ const formatCodeSnippet = (opts: ChinaLicensePlateOptions): string => {
   ].join('\n');
 };
 
-const pgHandle = mountLicensePlate(pgStage, buildPlaygroundOptions());
+const pgHandle = mountLicensePlate(pgMountMain, buildPlaygroundOptions());
 
 const getTypeName = (type?: ChinaLicensePlateType): string => {
   const found = ALL_TYPES.find((item) => {
@@ -664,9 +664,11 @@ const updatePlayground = (): void => {
   pgStageMeta.innerHTML = '';
   const nameSpan = document.createElement('span');
   nameSpan.textContent = getTypeName(opts.type);
+  const sep = document.createTextNode(' · ');
   const codeEl = document.createElement('code');
   codeEl.textContent = `type="${opts.type}" · side="${opts.side}"`;
   pgStageMeta.appendChild(nameSpan);
+  pgStageMeta.appendChild(sep);
   pgStageMeta.appendChild(codeEl);
 };
 
@@ -705,18 +707,20 @@ const loadSampleIntoPlayground = (sample: Sample, scrollToPlayground = false): v
 
 // Hero showcase
 const heroShowcase = document.getElementById('hero-showcase') as HTMLElement;
+const heroMounts: Array<{ sample: Sample; handle: MountedLicensePlate }> = [];
 for (const sample of HERO_SAMPLES) {
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'hero-plate-btn';
   btn.title = `${sample.name}（点击载入预览）`;
-  mountLicensePlate(btn, {
+  const handle = mountLicensePlate(btn, {
     plateNo: sample.plateNo,
     type: sample.type,
     side: sample.side,
     size: 196,
     validUntil: sample.validUntil
   });
+  heroMounts.push({ sample, handle });
   btn.addEventListener('click', () => {
     loadSampleIntoPlayground(sample, true);
   });
@@ -784,6 +788,32 @@ let currentWidth = Number(widthSlider.value);
 let activeFilter = 'all';
 const allGalleryMounts: Array<{ sample: Sample; handle: MountedLicensePlate }> = [];
 const sectionEls = new Map<string, HTMLElement>();
+
+const syncAllMounts = (): void => {
+  for (const entry of heroMounts) {
+    entry.handle.update({
+      plateNo: entry.sample.plateNo,
+      type: entry.sample.type,
+      side: entry.sample.side,
+      size: 196,
+      validUntil: entry.sample.validUntil
+    });
+  }
+  for (const entry of allGalleryMounts) {
+    entry.handle.update({
+      plateNo: entry.sample.plateNo,
+      type: entry.sample.type,
+      color: entry.sample.color,
+      side: entry.sample.side,
+      size: currentWidth,
+      validUntil: entry.sample.validUntil,
+      regionText: entry.sample.regionText,
+      fromText: entry.sample.fromText,
+      viaText: entry.sample.viaText,
+      toText: entry.sample.toText
+    });
+  }
+};
 
 const createPlateTile = (sample: Sample): HTMLElement => {
   const tile = document.createElement('div');
@@ -930,18 +960,12 @@ widthSlider.addEventListener('input', () => {
   currentWidth = Number(widthSlider.value);
   widthValue.textContent = `${currentWidth}px`;
   applyGridMetrics(currentWidth);
-  for (const entry of allGalleryMounts) {
-    entry.handle.update({
-      plateNo: entry.sample.plateNo,
-      type: entry.sample.type,
-      color: entry.sample.color,
-      side: entry.sample.side,
-      size: currentWidth,
-      validUntil: entry.sample.validUntil,
-      regionText: entry.sample.regionText,
-      fromText: entry.sample.fromText,
-      viaText: entry.sample.viaText,
-      toText: entry.sample.toText
-    });
-  }
+  syncAllMounts();
 });
+
+// Vector glyphs overview (development only)
+if (import.meta.env.DEV) {
+  void import('./dev-glyphs').then(({ mountDevGlyphs }) => {
+    mountDevGlyphs();
+  });
+}

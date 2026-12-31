@@ -18,11 +18,14 @@ china-license-plate/
 ├── src/
 │   ├── index.ts         # Package entry exporting API and public types
 │   ├── core.ts          # GA 36—2018 (incl. Amendments 1 & 2) specs, themes, and geometry
+│   ├── glyphs.ts        # Built-in SVG vector glyph tables and lookup helper
 │   └── render.ts        # SVG / HTML string and DOM mounting renderer (inline styles)
 ├── demo/
 │   ├── index.html       # Landing page entry
 │   ├── main.ts          # Playground, gallery, filter tabs, and color inference showcase
+│   ├── dev-glyphs.ts    # Dev-only glyph overview (stripped from production builds)
 │   ├── style.css        # Landing page styles
+│   ├── vite-env.d.ts    # Vite client type declarations
 │   └── vite.config.ts   # Vite config (PAGES_BASE controls GitHub Pages base path)
 ├── .github/workflows/
 │   ├── ci.yml           # PR / push main: typecheck, library build, demo build

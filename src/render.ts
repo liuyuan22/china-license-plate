@@ -6,8 +6,10 @@ import {
   VALID_DATE_RE,
   type ChinaLicensePlateOptions,
   type PlateGlyph,
+  type PlateLayout,
   type PlateSpec
 } from './core';
+import { getVectorGlyph } from './glyphs';
 
 const GLYPH_FONT_FAMILY =
   "'DIN Alternate', 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', 'PingFang SC', 'Heiti SC', 'Microsoft YaHei', sans-serif";
@@ -113,11 +115,22 @@ const buildInnerHighlightRectAttrs = (spec: PlateSpec): string => {
   return `x="${offset}" y="${offset}" width="${w}" height="${h}" rx="${rx}"`;
 };
 
-const renderGlyphs = (glyphs: PlateGlyph[], defaultColor: string, fontWeight: number): string => {
+const renderGlyphs = (
+  glyphs: PlateGlyph[],
+  defaultColor: string,
+  fontWeight: number,
+  layout: PlateLayout
+): string => {
   const fontStyle = `font-family:${GLYPH_FONT_FAMILY};`;
   return glyphs
     .map((g) => {
       const fill = g.color || defaultColor;
+      const vector = getVectorGlyph(g.char, layout);
+      if (vector) {
+        const sx = (g.width / vector.w).toFixed(4);
+        const sy = (g.height / vector.h).toFixed(4);
+        return `<g transform="translate(${g.x.toFixed(2)}, ${g.y.toFixed(2)}) scale(${sx}, ${sy})"><path d="${vector.d}" fill="${fill}" fill-rule="evenodd"/></g>`;
+      }
       return `<g transform="${getGlyphTransform(g)}"><text style="${fontStyle}" text-anchor="middle" dominant-baseline="alphabetic" font-size="100" font-weight="${fontWeight}" fill="${fill}">${escapeText(g.char)}</text></g>`;
     })
     .join('');
@@ -247,7 +260,7 @@ export const renderLicensePlateSvg = (options: ChinaLicensePlateOptions): string
       `<rect width="${spec.width}" height="${spec.height}" fill="#ffffff"/>` +
       `<rect width="${spec.width}" height="${spec.height}" fill="url(#${escapeAttr(paperLatticeId)})"/>` +
       `<g transform="translate(18, 49) scale(0.92)" fill="none" stroke="${paperPatternColor}" stroke-opacity="0.34" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${chariotSvg}<circle cx="148" cy="37" r="14"/><circle cx="148" cy="37" r="11.2"/></g>` +
-      renderGlyphs(geometry.glyphs, theme.color, 800) +
+      renderGlyphs(geometry.glyphs, theme.color, 800, spec.layout) +
       regionSvg +
       validLabelSvg +
       dateSvg +
@@ -329,7 +342,7 @@ export const renderLicensePlateSvg = (options: ChinaLicensePlateOptions): string
       `<rect y="${spec.height - bandHeight}" width="${spec.width}" height="${bandHeight}" fill="url(#${escapeAttr(paperRibbonStripeId)})"/>` +
       topDateSvg +
       `<g transform="${titleTransform}"><text text-anchor="middle" dominant-baseline="central" font-size="100" font-weight="900" fill="${theme.accentColor || '#e22f30'}" letter-spacing="18">临时入境</text></g>` +
-      renderGlyphs(geometry.glyphs, theme.color, 800) +
+      renderGlyphs(geometry.glyphs, theme.color, 800, spec.layout) +
       bottomSvg +
       `</g>` +
       `<rect x="0.35" y="0.35" width="${spec.width - 0.7}" height="${spec.height - 0.7}" rx="${theme.cornerRadius}" fill="none" stroke="${paperRibbonColor}" stroke-width="0.7" stroke-opacity="0.75"/>`;
@@ -393,7 +406,7 @@ export const renderLicensePlateSvg = (options: ChinaLicensePlateOptions): string
       holesSvg +
       sepSvg +
       emblemSvg +
-      renderGlyphs(geometry.glyphs, theme.color, 700) +
+      renderGlyphs(geometry.glyphs, theme.color, 700, spec.layout) +
       `<rect x="0.5" y="0.5" width="${spec.width - 1}" height="${spec.height - 1}" rx="${theme.cornerRadius}" fill="none" stroke="rgba(0, 0, 0, 0.16)" stroke-width="1"/>` +
       `</g>`;
   }

@@ -18,11 +18,14 @@ china-license-plate/
 ├── src/
 │   ├── index.ts         # 包入口，导出 API 与公共类型
 │   ├── core.ts          # GA 36—2018（含第 1、2 号修改单）规格、色板、几何计算
+│   ├── glyphs.ts        # 内置 SVG 矢量字形表与查找逻辑
 │   └── render.ts        # SVG / HTML 字符串与原生 DOM 挂载渲染（内联样式）
 ├── demo/
 │   ├── index.html       # 落地页入口
 │   ├── main.ts          # 交互式预览、图鉴、分类筛选与颜色推导展示
+│   ├── dev-glyphs.ts    # 仅开发环境加载的字形总览（生产构建自动移除）
 │   ├── style.css        # 落地页样式
+│   ├── vite-env.d.ts    # Vite 客户端类型声明
 │   └── vite.config.ts   # Vite 配置（通过 PAGES_BASE 控制 GitHub Pages 路径）
 ├── .github/workflows/
 │   ├── ci.yml           # PR / push main：类型检查、库构建、展示页构建

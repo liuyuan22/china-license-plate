@@ -13,12 +13,15 @@
         <a class="brand" href="#top">
           <img class="brand-logo" src="./logo.svg" width="28" height="28" alt="" aria-hidden="true" />
           <span class="brand-name">china-license-plate</span>
-          <span class="brand-ver">v0.1.0</span>
+          <span class="brand-ver">v1.0.0</span>
         </a>
         <nav class="nav-links" aria-label="页面导航">
           <a href="#playground">在线体验</a>
           <a href="#gallery">号牌图鉴</a>
           <a href="#colors">颜色推导</a>
+          <!-- dev-only:start -->
+          <a href="#glyphs">字形总览</a>
+          <!-- dev-only:end -->
           <a href="#usage">快速上手</a>
         </nav>
         <div class="nav-actions">
@@ -91,7 +94,7 @@
           <div class="feature-item">
             <div class="feature-value">全内联</div>
             <div class="feature-title">免引入 CSS</div>
-            <p class="feature-desc">容器布局、阴影、字体回退与 SVG 图形全部内联输出，避免宿主样式污染。</p>
+            <p class="feature-desc">容器布局、阴影、矢量字形与 SVG 图形全部内联输出，避免宿主样式污染。</p>
           </div>
           <div class="feature-item">
             <div class="feature-value">29 类</div>
@@ -99,9 +102,9 @@
             <p class="feature-desc">依据 GA 36—2018 及其第 1、2 号修改单（拖拉机号牌参照 NY 345.1）。</p>
           </div>
           <div class="feature-item">
-            <div class="feature-value">~10 kB</div>
+            <div class="feature-value">~54 kB</div>
             <div class="feature-title">矢量且轻量</div>
-            <p class="feature-desc">纯 SVG 矢量输出任意缩放清晰锐利，完整提供 ESM、CJS 与 TypeScript 类型。</p>
+            <p class="feature-desc">内置 SVG 矢量字形（gzip 约 54 kB），任意缩放清晰锐利，完整提供 ESM、CJS 与 TypeScript 类型。</p>
           </div>
         </div>
       </section>
@@ -164,8 +167,12 @@
 
             <div class="pg-output">
               <div class="pg-stage-wrap">
-                <div class="stage pg-stage" id="pg-stage"></div>
-                <div class="pg-stage-meta" id="pg-stage-meta"></div>
+                <div class="stage pg-stage" id="pg-stage">
+                  <div id="pg-mount-main"></div>
+                </div>
+                <div class="pg-stage-meta">
+                  <span id="pg-stage-meta"></span>
+                </div>
               </div>
               <div class="code-panel">
                 <div class="code-tabs">
@@ -192,9 +199,11 @@
               <h2>全部号牌图鉴</h2>
               <p>主标题为标准规范中文名，次要信息为对应的英文类型枚举。临时号牌仅展示有内容状态。</p>
             </div>
-            <div class="width-control">
-              <label for="plate-width">宽度 <strong id="plate-width-value">200px</strong></label>
-              <input id="plate-width" type="range" min="80" max="420" step="1" value="200" />
+            <div class="gallery-controls">
+              <div class="width-control">
+                <label for="plate-width">宽度 <strong id="plate-width-value">200px</strong></label>
+                <input id="plate-width" type="range" min="80" max="420" step="1" value="200" />
+              </div>
             </div>
           </div>
 
@@ -217,8 +226,22 @@
         </div>
       </section>
 
+      <!-- dev-only:start -->
+      <!-- Vector Glyphs -->
+      <section class="band band-subtle" id="glyphs">
+        <div class="container">
+          <div class="section-intro">
+            <span class="eyebrow">Vector Glyphs</span>
+            <h2>矢量字形总览</h2>
+            <p>分为<strong>新能源汽车号牌</strong>（<code>43×90</code>）与<strong>普通金属号牌</strong>（<code>45×90</code>）两部分。字母与数字仅展示照片/样图提取的矢量路径；中文卡片左侧展示提取路径（未提取先保留占位框），右侧展示 <code>DESIGNED_CJK_GLYPHS</code> 设计师 <strong>fallback</strong> 兜底路径。</p>
+          </div>
+          <div id="glyphs-root"></div>
+        </div>
+      </section>
+      <!-- dev-only:end -->
+
       <!-- Usage -->
-      <section class="band band-subtle" id="usage">
+      <section class="band" id="usage">
         <div class="container usage-grid">
           <div class="usage-copy">
             <span class="eyebrow">Quick Start</span>
@@ -280,7 +303,7 @@ const svg = renderLicensePlateSvg({
       <div class="container footer-inner">
         <div class="footer-left">
           <strong>china-license-plate</strong>
-          <span>仅用于界面展示与示意；字符为系统窄体无衬线字体回退，金属底色为视觉近似值。</span>
+          <span>仅用于界面展示与示意；常规及新能源号牌主字符为内置 SVG 矢量路径，金属底色为视觉近似值。</span>
         </div>
         <div class="footer-links">
           <a href="https://github.com/liuyuan22/china-license-plate" target="_blank" rel="noreferrer">GitHub</a>
